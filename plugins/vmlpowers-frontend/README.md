@@ -14,4 +14,8 @@ Install it alongside the core `vmlpowers` plugin from the same marketplace. The 
 
 ## Prerequisites
 
-The external `frontend-design` plugin is recommended for the design gate's Route B. If it is not installed, the skill falls back to its built-in guidance.
+The external `frontend-design` plugin is recommended for the design gate's Route B. If it is not installed, Route B then designs in-repo following `writing-frontend-code`.
+
+## Checking the plugin
+
+After editing this plugin or the core hand-off lines, run `scripts/check-frontend-plugin.sh --all` from the repo root. It needs the `claude` CLI and `jq`.

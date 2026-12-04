@@ -3,7 +3,7 @@ name: evaluating-frontend-readiness
 description: Use when assessing frontend production-readiness; when asked to evaluate, score, audit, check readiness or "is this prod-ready" for a TypeScript/React/Next.js app; when designing frontend architecture or data flow and a completeness check is wanted; or when working in a TypeScript/React codebase (mentions of frontend, UI, web app, Next.js, React) where gaps should surface as inline advisory notes. Scored reports are produced only when explicitly asked.
 ---
 
-# Frontend Evaluation — Readiness Rubric
+# Evaluating Frontend Readiness — Readiness Rubric
 
 This skill scores how production-ready a frontend codebase is across 23 categories grouped under nine topic files. It does **not** define what to build — that's the job of `writing-frontend-code`. This skill measures whether conventions and production-readiness criteria are met.
 

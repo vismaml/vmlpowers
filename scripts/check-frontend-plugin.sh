@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Structure checker for the vmlpowers-frontend plugin.
 # Usage: scripts/check-frontend-plugin.sh [<skill-name>|--core|--all]
+# Checks: plugin manifest/marketplace version agreement, skill structure and
+# frontmatter, forbidden app-specific strings, agent file, and core hand-off lines.
+# Run after editing plugins/vmlpowers-frontend or the core hand-off lines.
+# Requires: the `claude` CLI (plugin validate) and `jq`.
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,21 +20,31 @@ fail() { echo "FAIL: $*"; FAILURES=$((FAILURES + 1)); }
 
 check_plugin_level() {
   local pj="$P/.claude-plugin/plugin.json"
-  if [[ ! -f "$pj" ]]; then
+  if ! command -v jq >/dev/null 2>&1; then
+    fail "jq not found; required for version checks"
+  elif [[ ! -f "$pj" ]]; then
     fail "$pj missing"
   else
-    grep -q '"name": "vmlpowers-frontend"' "$pj" || fail "$pj: name is not vmlpowers-frontend"
-    grep -q '"version": "0.1.0"' "$pj" || fail "$pj: version is not 0.1.0"
-  fi
-
-  if ! grep -q '"source": "./plugins/vmlpowers-frontend"' .claude-plugin/marketplace.json 2>/dev/null; then
-    fail "marketplace.json has no entry with source ./plugins/vmlpowers-frontend"
+    local pv mv
+    [[ "$(jq -r '.name' "$pj")" == "vmlpowers-frontend" ]] || fail "$pj: name is not vmlpowers-frontend"
+    pv=$(jq -r '.version // empty' "$pj")
+    mv=$(jq -r '.plugins[] | select(.source == "./plugins/vmlpowers-frontend") | .version' .claude-plugin/marketplace.json 2>/dev/null)
+    if [[ -z "$mv" ]]; then
+      fail "marketplace.json has no entry with source ./plugins/vmlpowers-frontend"
+    else
+      [[ "$pv" == "$mv" ]] || fail "version mismatch: $pj has '$pv', marketplace entry has '$mv'"
+    fi
+    [[ "$pv" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "$pj: version '$pv' is not semver-shaped"
   fi
 
   if [[ ! -d "$P" ]]; then
     fail "$P missing; cannot run claude plugin validate"
-  elif ! claude plugin validate "$P" >/dev/null 2>&1; then
-    fail "claude plugin validate $P exited non-zero"
+  elif ! command -v claude >/dev/null 2>&1; then
+    fail "claude CLI not found; cannot run claude plugin validate"
+  else
+    local out
+    out=$(claude plugin validate "$P" 2>&1) || fail "claude plugin validate $P exited non-zero:
+$out"
   fi
 }
 
@@ -101,7 +115,7 @@ check_tree_wide() {
 }
 
 check_core() {
-  local files="skills/brainstorming/SKILL.md skills/using-vmlpowers/SKILL.md agents/code-reviewer.md skills/requesting-code-review/code-reviewer.md agents/test-writer.md skills/subagent-driven-development/implementer-prompt.md skills/executing-plans/SKILL.md"
+  local files="skills/brainstorming/SKILL.md skills/using-vmlpowers/SKILL.md agents/code-reviewer.md skills/requesting-code-review/code-reviewer.md agents/test-writer.md skills/subagent-driven-development/implementer-prompt.md skills/executing-plans/SKILL.md skills/writing-plans/SKILL.md"
   local f hit
   for f in $files; do
     [[ -f "$f" ]] || { fail "core file $f missing"; continue; }
@@ -124,7 +138,7 @@ check_core() {
 
   local bump_out
   bump_out=$(bash scripts/bump-version.sh --check 2>&1)
-  grep -q 'All declared files are in sync at 0\.0\.5' <<<"$bump_out" || fail "bump-version.sh --check does not report 0.0.5"
+  grep -q 'All declared files are in sync at' <<<"$bump_out" || fail "bump-version.sh --check does not report in-sync"
 }
 
 check_agent() {

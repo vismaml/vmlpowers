@@ -3,7 +3,7 @@ name: writing-e2e-tests
 description: Use when writing, reviewing, or refactoring Playwright end-to-end tests for a React/Next.js frontend; when creating an `e2e/` suite; when editing `e2e/**/*.spec.ts`, `e2e/**/*-helpers.ts`, `e2e/**/*-fixtures.ts`, or `playwright.config.ts`; when the prompt mentions e2e, end-to-end, playwright, spec, or page.route; or when answering "how do we structure e2e tests here". Reference-only - for the wider testing rubric, see `evaluating-frontend-readiness/testing.md`.
 ---
 
-# Frontend E2E Testing — Playwright Conventions
+# Writing E2E Tests — Playwright Conventions
 
 ## Scope vs `evaluating-frontend-readiness/testing.md`
 
