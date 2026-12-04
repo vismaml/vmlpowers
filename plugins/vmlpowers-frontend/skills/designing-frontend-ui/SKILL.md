@@ -44,7 +44,11 @@ Does an approved spec already cover this UI work?
   Yes        No
    │          │
    ▼          ▼
-Follow     Did the user explicitly say "skip the design workflow"?
+Follow     Continue below
+the spec        │
+(Gate           ▼
+already    Did the user explicitly say "skip the design workflow"?
+satisfied)
         │
    ┌────┴────┐
   Yes        No
