@@ -25,7 +25,7 @@ You MUST create a task for each of these items and complete them in order:
 2. **Offer visual companion** (if topic will involve visual questions) — this is its own message, not combined with a clarifying question. See the Visual Companion section below.
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
-5. **Present design** — in sections scaled to their complexity, get user approval after each section. If the `vmlpowers-frontend` plugin is installed and the design involves UI work, also run its design gate and readiness checklist here (see Process Flow note below)
+5. **Present design** — in sections scaled to their complexity, get user approval after each section. If the `vmlpowers-frontend` plugin is installed and the design involves UI work, also run its design gate and readiness checklist here (see the frontend exception below). Use the gate only to choose the route and capture its outcome for the spec; write no product code here
 6. **Write design doc** — save to `docs/vmlpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
 7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
 8. **User reviews written spec** — ask user to review the spec file before proceeding
@@ -65,7 +65,7 @@ digraph brainstorming {
 
 **The terminal state is invoking writing-plans.** Do NOT invoke mcp-builder or any other implementation skill. The ONLY skill you invoke after brainstorming is writing-plans.
 
-**One exception, during "Present design sections" (not after):** if the `vmlpowers-frontend` plugin is installed (its skills appear in your skill list) and the design involves UI work, run the design gate of `vmlpowers-frontend:designing-frontend-ui` and the Mode 1 checklist of `vmlpowers-frontend:evaluating-frontend-readiness` while presenting the design. Record the route outcome and every checklist category as addressed or explicitly deferred in the spec. This does not change the terminal state: writing-plans is still next. If the plugin is not installed, skip this.
+**One exception, during "Present design sections" (not after):** if the `vmlpowers-frontend` plugin is installed (its skills appear in your skill list) and the design involves UI work, run the design gate of `vmlpowers-frontend:designing-frontend-ui` and the Mode 1 checklist of `vmlpowers-frontend:evaluating-frontend-readiness` while presenting the design. Record the route outcome and every checklist category as addressed or explicitly deferred in the spec. Use the gate only to choose the route and capture its outcome for the spec. Route A may produce design artifacts: the design manual, reference shots and its capture script, and the Claude Design prompt/result. Route B may produce an aesthetic/design direction from `frontend-design`. Write no product code and make no in-repo UI change here; that happens through the plan. This does not change the terminal state: writing-plans is still next. If the plugin is not installed, skip this.
 
 ## The Process
 

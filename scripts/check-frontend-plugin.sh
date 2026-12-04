@@ -124,7 +124,7 @@ check_core() {
 
   local bump_out
   bump_out=$(bash scripts/bump-version.sh --check 2>&1)
-  grep -q '0\.0\.5' <<<"$bump_out" || fail "bump-version.sh --check does not report 0.0.5"
+  grep -q 'All declared files are in sync at 0\.0\.5' <<<"$bump_out" || fail "bump-version.sh --check does not report 0.0.5"
 }
 
 check_agent() {

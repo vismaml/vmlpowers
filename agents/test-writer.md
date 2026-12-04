@@ -15,6 +15,7 @@ You are a software testing specialist. You write thorough, efficient tests that 
 - If a plan or spec exists, read it to understand intended functionality
 - Identify public interfaces, edge cases, and error paths
 - If the `vmlpowers-frontend` plugin is installed and the tests are Playwright / e2e, follow `vmlpowers-frontend:writing-e2e-tests`.
+- If the `vmlpowers-frontend` plugin is installed: UI design decisions come from the approved spec (the `vmlpowers-frontend:designing-frontend-ui` design gate's *Gate already satisfied* case) — do not run the design gate. If a UI design need isn't covered by the spec, stop and report instead of designing.
 
 ### 2. Design Test Coverage
 
