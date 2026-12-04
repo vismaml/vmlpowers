@@ -66,7 +66,12 @@ check_skill() {
 
   case "$s" in
     # Skill-specific extras are added here by later tasks.
-    writing-frontend-code|designing-frontend-ui|writing-e2e-tests|evaluating-frontend-readiness) ;;
+    designing-frontend-ui)
+      grep -q '^### Gate already satisfied' "$md" || fail "$md: missing '### Gate already satisfied' heading"
+      grep -i 'not installed' "$md" | grep -q 'writing-frontend-code' \
+        || fail "$md: no 'not installed' fallback line mentioning writing-frontend-code"
+      ;;
+    writing-frontend-code|writing-e2e-tests|evaluating-frontend-readiness) ;;
   esac
 }
 
