@@ -236,6 +236,12 @@ timeout: 120_000,                          // canvas specs run ~30s uncontended,
 2. In this repo, check `src/contexts/` for `ErrorSnackbarContext`, `SuccessSnackbarContext`, and similar
 ````
 
+### frontend-coding-conventions/feedback-patterns.md:76-76
+
+````
+**In this repo:** Use `useErrorSnackbar` (from `ErrorSnackbarContext`) and `useSuccessSnackbar` (from `SuccessSnackbarContext`). Do not create a new snackbar implementation:
+````
+
 ## Workspace-specific
 
 Statements about "this codebase" whose app is unclear. Most likely app: customer-portal-nextjs (Next.js App Router, `config/`/`services/`, `AuthContext.tsx`) unless noted.

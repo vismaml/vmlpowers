@@ -73,7 +73,7 @@ Immediate visual feedback from the state change is sufficient — do not show an
 ### Snackbar — For Background / Non-Blocking Operations
 **When:** An action runs in the background and the user can continue working. Also for transient success confirmations.
 
-**In this repo:** Use `useErrorSnackbar` (from `ErrorSnackbarContext`) and `useSuccessSnackbar` (from `SuccessSnackbarContext`). Do not create a new snackbar implementation:
+**Reuse the app's existing snackbar/message hooks or contexts.** Do not create a new snackbar implementation. Illustrative shape (use the app's own hook names):
 
 ```tsx
 const { showSuccess } = useSuccessSnackbar();
