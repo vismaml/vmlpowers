@@ -3,7 +3,7 @@ name: designing-frontend-ui
 description: Use when the prompt contains a UI design or modification intent - verbs like design, redesign, mock up, sketch, lay out, build, add, create, restyle, rework, tweak, polish, improve the look, make this look ... - applied to a UI noun (component, control, button, select, dialog, modal, snackbar, form, field, view, page, screen, panel, sidebar, layout, header, footer, table, card); or when the current task touches the visual or structural surface of a `.tsx` / `.jsx` file (JSX, sx=, style=, CSS classes, theme tokens, MUI/Chakra/shadcn variants, spacing, ordering, hierarchy, new visual elements). Fires for both new design work and modifications to existing UI.
 ---
 
-# Frontend Design Workflow — Mandatory Gate
+# Designing Frontend UI — Mandatory Gate
 
 This skill enforces a mandatory gate **before any UI design or modification work**. It does not define what to build — that's the job of `vmlpowers-frontend:writing-frontend-code`. This skill defines *how* a design task starts.
 
@@ -17,7 +17,7 @@ Fires for **both new design work and modifications to existing UI**. A refactor 
 
 **Violating the letter of this gate violates the spirit of this gate.** "It's just a small change" is not an exemption; it is the rationalization the user explicitly enforces against.
 
-The gate has **two valid routes** and one bypass:
+The gate has **two valid routes**, one bypass, and one exemption (an approved spec that already records the gate outcome; see *Gate already satisfied*):
 
 - **Route A — Full Claude Design Workflow** (default for new views, new screens, significant redesigns, or anything where the design language is in question): design manual → reference shots → Claude Design prompt → design in Claude Design → implement.
 - **Route B — `frontend-design` skill only** (acceptable for small updates, small UI tweaks, isolated component edits where the design language is already established and stable): invoke `frontend-design:frontend-design` directly and produce the change in-repo. If `frontend-design:frontend-design` is not installed, say so and design the change in-repo following `vmlpowers-frontend:writing-frontend-code`.
@@ -27,9 +27,9 @@ Always ask the user which route fits the task — do not pick silently.
 
 ### Gate already satisfied
 
-An approved spec that records the gate outcome satisfies the gate for the UI work that spec covers. The outcome is either the Route A artifacts (design manual, reference shots, Claude Design result) or the Route B direction.
+An approved spec that records the gate outcome satisfies the gate for the UI work that spec covers. The outcome is either the Route A artifacts (design manual, reference shots, Claude Design result) or the Route B direction. A recorded explicit bypass ("skip the design workflow" recorded in the spec) also counts as a satisfied outcome.
 
-- Subagents executing a plan never run the gate. If their task needs UI design the spec does not cover, they stop and report.
+- Anyone executing an approved plan (subagent or inline session) never runs the gate. If their task needs UI design the spec does not cover, they stop and report.
 - UI work outside any approved spec still triggers the gate.
 
 ### Decision Flow
@@ -38,7 +38,13 @@ An approved spec that records the gate outcome satisfies the gate for the UI wor
 Design-intent trigger fires
         │
         ▼
-Did the user explicitly say "skip the design workflow"?
+Does an approved spec already cover this UI work?
+        │
+   ┌────┴────┐
+  Yes        No
+   │          │
+   ▼          ▼
+Follow     Did the user explicitly say "skip the design workflow"?
         │
    ┌────┴────┐
   Yes        No

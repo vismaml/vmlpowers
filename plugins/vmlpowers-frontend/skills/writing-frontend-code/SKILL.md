@@ -3,11 +3,11 @@ name: writing-frontend-code
 description: Use when writing, reviewing, or refactoring TypeScript/React/Next.js frontend code; when editing *.ts, *.tsx, *.jsx files; when the prompt mentions frontend, UI, UX, TypeScript, React, Next.js, view, page, component, screen, layout, panel, dialog, form, or control; or when answering "what's the convention for ..." or "is this the right way to ...". Reference-only - for the design workflow gate, see `vmlpowers-frontend:designing-frontend-ui`.
 ---
 
-# Frontend Coding Standards - Quick Reference
+# Writing Frontend Code — Quick Reference
 
 ## Design work
 
-When the prompt or current task indicates design intent (designing, redesigning, building, adding, restyling, or laying out a UI element), invoke `vmlpowers-frontend:designing-frontend-ui` first; its design gate runs **before** these conventions apply to any new or modified code. The conventions in this skill still govern *what* gets built; that skill governs *how a design task starts*.
+When the prompt or current task indicates design intent (designing, redesigning, building, adding, restyling, or laying out a UI element), invoke `vmlpowers-frontend:designing-frontend-ui` first (unless an approved spec already records the design-gate outcome); its design gate runs **before** these conventions apply to any new or modified code. The conventions in this skill still govern *what* gets built; that skill governs *how a design task starts*.
 
 ## Critical Rules (Always Follow)
 

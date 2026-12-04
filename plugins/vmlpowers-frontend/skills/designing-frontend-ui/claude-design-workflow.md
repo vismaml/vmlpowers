@@ -1,10 +1,10 @@
 ---
-description: Full workflow for generating a design manual and Claude Design prompt. Run before any UI/UX design work.
+description: Full workflow for generating a design manual and Claude Design prompt. Run before any UI/UX design work, unless an approved spec already records the gate outcome.
 ---
 
 # Claude Design Workflow
 
-Run this workflow before producing any design output.
+Run this workflow before producing any design output, unless an approved spec already records the gate outcome for this UI work.
 
 ## Decision Tree
 

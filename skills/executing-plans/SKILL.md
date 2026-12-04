@@ -29,7 +29,7 @@ For each task:
 3. Run verifications as specified
 4. Mark as completed
 
-If the `vmlpowers-frontend` plugin is installed: UI design decisions come from the approved spec (the `vmlpowers-frontend:designing-frontend-ui` design gate's *Gate already satisfied* case) — do not run the design gate. If your task needs UI design the spec doesn't cover, stop and report instead of designing.
+If the `vmlpowers-frontend` plugin is installed: UI design decisions come from the approved spec, as cited in your task (the `vmlpowers-frontend:designing-frontend-ui` design gate's *Gate already satisfied* case) — do not run the design gate. If your task needs UI design the spec doesn't cover, stop and report instead of designing.
 
 ### Step 3: Complete Development
 
