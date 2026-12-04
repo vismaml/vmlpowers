@@ -71,7 +71,11 @@ check_skill() {
       grep -i 'not installed' "$md" | grep -q 'writing-frontend-code' \
         || fail "$md: no 'not installed' fallback line mentioning writing-frontend-code"
       ;;
-    writing-frontend-code|writing-e2e-tests|evaluating-frontend-readiness) ;;
+    evaluating-frontend-readiness)
+      grep -q 'vmlpowers-frontend:frontend-auditor' "$md" || fail "$md: does not mention vmlpowers-frontend:frontend-auditor"
+      grep -q '^## How to Score a Category' "$md" && fail "$md: scoring procedure must live in the agent, not the skill"
+      ;;
+    writing-frontend-code|writing-e2e-tests) ;;
   esac
 }
 
@@ -102,7 +106,13 @@ check_core() {
 }
 
 check_agent() {
-  [[ -f "$P/agents/frontend-auditor.md" ]] || fail "$P/agents/frontend-auditor.md missing"
+  local a="$P/agents/frontend-auditor.md"
+  if [[ ! -f "$a" ]]; then
+    fail "$a missing"
+    return
+  fi
+  grep -q '^name: frontend-auditor[[:space:]]*$' "$a" || fail "$a: missing 'name: frontend-auditor'"
+  grep -q '^model: inherit[[:space:]]*$' "$a" || fail "$a: missing 'model: inherit'"
 }
 
 mode="${1:---all}"
@@ -129,6 +139,7 @@ case "$mode" in
     check_plugin_level
     check_skill "$mode"
     check_tree_wide
+    [[ "$mode" == "evaluating-frontend-readiness" ]] && check_agent
     ;;
 esac
 
