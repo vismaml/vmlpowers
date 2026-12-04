@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+# Structure checker for the vmlpowers-frontend plugin.
+# Usage: scripts/check-frontend-plugin.sh [<skill-name>|--core|--all]
+set -uo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT" || exit 1
+
+P=plugins/vmlpowers-frontend
+SKILLS="writing-frontend-code designing-frontend-ui writing-e2e-tests evaluating-frontend-readiness"
+OLD_NAMES='frontend-coding-conventions|frontend-design-workflow|frontend-e2e-testing|frontend-evaluation'
+FORBIDDEN='customer-portal|annotation-tool|AnnotationMetrics|AuthContext\.tsx|middleware\.ts:|session\.ts|request-user\.ts|\(secure\)/layout|\.env\.e2e:[0-9]|#461|#173|#1083|this codebase|existing codebase|codebase is already|vml/js/|homepage'
+
+FAILURES=0
+fail() { echo "FAIL: $*"; FAILURES=$((FAILURES + 1)); }
+
+check_plugin_level() {
+  local pj="$P/.claude-plugin/plugin.json"
+  if [[ ! -f "$pj" ]]; then
+    fail "$pj missing"
+  else
+    grep -q '"name": "vmlpowers-frontend"' "$pj" || fail "$pj: name is not vmlpowers-frontend"
+    grep -q '"version": "0.1.0"' "$pj" || fail "$pj: version is not 0.1.0"
+  fi
+
+  if ! grep -q '"source": "./plugins/vmlpowers-frontend"' .claude-plugin/marketplace.json 2>/dev/null; then
+    fail "marketplace.json has no entry with source ./plugins/vmlpowers-frontend"
+  fi
+
+  if [[ ! -d "$P" ]]; then
+    fail "$P missing; cannot run claude plugin validate"
+  elif ! claude plugin validate "$P" >/dev/null 2>&1; then
+    fail "claude plugin validate $P exited non-zero"
+  fi
+}
+
+check_skill() {
+  local s="$1" dir="$P/skills/$1" md="$P/skills/$1/SKILL.md"
+  if [[ ! -f "$md" ]]; then
+    fail "$md missing"
+    return
+  fi
+
+  local name desc
+  name=$(sed -n 's/^name:[[:space:]]*//p' "$md" | head -n1)
+  desc=$(sed -n 's/^description:[[:space:]]*//p' "$md" | head -n1)
+  [[ "$name" == "$s" ]] || fail "$md: frontmatter name is '$name', expected '$s'"
+  [[ "$desc" == "Use when"* ]] || fail "$md: description does not start with 'Use when'"
+  grep -q '^user-invocable' "$md" && fail "$md: has user-invocable line"
+  grep -q '^## Activation' "$md" && fail "$md: has '## Activation' section"
+
+  local hit
+  while IFS= read -r hit; do
+    fail "@-style file reference: $hit"
+  done < <(grep -rnE '@[A-Za-z0-9_-]+\.md' "$dir")
+
+  # Backticked bare *.md filenames in SKILL.md must exist in the skill dir
+  local f
+  while IFS= read -r f; do
+    [[ -f "$dir/$f" ]] || fail "$md: references \`$f\` which does not exist in $dir"
+  done < <(grep -oE '`[A-Za-z0-9_.-]+\.md`' "$md" | tr -d '`' | sort -u)
+
+  case "$s" in
+    # Skill-specific extras are added here by later tasks.
+    writing-frontend-code|designing-frontend-ui|writing-e2e-tests|evaluating-frontend-readiness) ;;
+  esac
+}
+
+# Checks that span the whole plugin tree (run once for any skill/all mode).
+check_tree_wide() {
+  [[ -d "$P" ]] || return 0
+  local hit
+  while IFS= read -r hit; do
+    fail "old skill name in $hit"
+  done < <(grep -rnE "$OLD_NAMES" "$P" 2>/dev/null)
+
+  if [[ -d "$P/skills" ]]; then
+    while IFS= read -r hit; do
+      fail "forbidden app-specific string in $hit"
+    done < <(grep -rnE "$FORBIDDEN" "$P/skills" 2>/dev/null)
+  fi
+
+  # `<skill>/<file>.md` mentions must resolve
+  local ref
+  while IFS= read -r ref; do
+    [[ -f "$P/skills/$ref" ]] || fail "reference \`$ref\` does not resolve to $P/skills/$ref"
+  done < <(grep -rhoE '`[a-z0-9-]+/[A-Za-z0-9_.-]+\.md`' "$P" 2>/dev/null | tr -d '`' | sort -u)
+}
+
+check_core() {
+  # Placeholder: filled in by Task 7.
+  return 0
+}
+
+check_agent() {
+  [[ -f "$P/agents/frontend-auditor.md" ]] || fail "$P/agents/frontend-auditor.md missing"
+}
+
+mode="${1:---all}"
+case "$mode" in
+  --core)
+    check_core
+    ;;
+  --all)
+    check_plugin_level
+    for s in $SKILLS; do check_skill "$s"; done
+    check_tree_wide
+    check_agent
+    check_core
+    ;;
+  -*)
+    echo "Usage: $0 [<skill-name>|--core|--all]" >&2
+    exit 2
+    ;;
+  *)
+    if [[ " $SKILLS " != *" $mode "* ]]; then
+      echo "Unknown skill: $mode" >&2
+      exit 2
+    fi
+    check_plugin_level
+    check_skill "$mode"
+    check_tree_wide
+    ;;
+esac
+
+if [[ "$FAILURES" -gt 0 ]]; then
+  exit 1
+fi
+echo "OK"
