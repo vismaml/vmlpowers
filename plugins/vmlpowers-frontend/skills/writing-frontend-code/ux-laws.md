@@ -75,5 +75,5 @@ The main designed view — populated with realistic representative data, not pla
 ## Component Inspection Rule
 Before adding any feedback UI (snackbar, alert, dialog, toast, inline message):
 1. Search the codebase for existing context providers and hook usage
-2. In this repo, check `src/contexts/` for `ErrorSnackbarContext`, `SuccessSnackbarContext`, and similar
+2. Look for existing snackbar/message contexts or providers in the app (e.g. under `src/contexts/`) before creating new ones
 3. Present findings to the user and wait for approval before implementing anything new

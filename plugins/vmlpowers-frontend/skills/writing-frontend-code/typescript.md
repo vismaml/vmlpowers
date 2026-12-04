@@ -71,7 +71,7 @@ type Status = "pending" | "active" | "disabled";
 
 ## `any` — Legacy vs New Code
 
-The codebase has widespread `any` in older files. **Do not add new `any`.**
+Older files may contain `any`. **Do not add new `any`.**
 
 - **New code**: use `unknown` + narrowing, or the correct type
 - **Existing `any`**: leave it unless actively refactoring — don't spread it further

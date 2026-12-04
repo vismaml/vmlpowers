@@ -230,6 +230,12 @@ timeout: 120_000,                          // canvas specs run ~30s uncontended,
 - `forbidOnly: !!process.env.CI`, `retries`, single `workers`, and the `list` reporter are the standard CI knobs — see @structure.md for the full set.
 ````
 
+### frontend-coding-conventions/ux-laws.md:78-78
+
+````
+2. In this repo, check `src/contexts/` for `ErrorSnackbarContext`, `SuccessSnackbarContext`, and similar
+````
+
 ## Workspace-specific
 
 Statements about "this codebase" whose app is unclear. Most likely app: customer-portal-nextjs (Next.js App Router, `config/`/`services/`, `AuthContext.tsx`) unless noted.
