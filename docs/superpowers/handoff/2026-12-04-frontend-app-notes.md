@@ -149,6 +149,353 @@ The monorepo has both **Next.js apps** (server included — `vml-frontend/custom
 
 ````
 
+### frontend-e2e-testing/structure.md:25-25
+
+````
+**Shared helpers/fixtures** (`e2e/helpers.ts`, `e2e/fixtures.ts` — no area prefix) are only acceptable when a whole area has a single spec. As soon as a second spec joins the area, split into area-scoped files. Reference: portal has `e2e/helpers.ts` + `e2e/fixtures.ts` for the single `ssn-metrics.spec.ts`, and `e2e/qualitycontrol-helpers.ts` + `e2e/asgt-datasets-helpers.ts` + matching `*-fixtures.ts` for the areas with dedicated shapes.
+````
+
+### frontend-e2e-testing/structure.md:69-69
+
+````
+Portal's `playwright.config.ts` picks one of two modes from an `E2E_GATE` env flag and flips port, project shape, spec filter, and env file all at once (`playwright.config.ts:69-104`):
+````
+
+### frontend-e2e-testing/structure.md:102-102
+
+````
+- `webServerEnv(file)` takes the env-file name (portal: `playwright.config.ts:45-67`) so the same loader powers both modes.
+````
+
+### frontend-e2e-testing/structure.md:129-129
+
+````
+- Set `CI=true` — the config keys off it (`playwright.config.ts:79-81,101`): no `.only`, one retry, `list` reporter, fresh dev server each run.
+````
+
+### frontend-e2e-testing/structure.md:140-140
+
+````
+Portal's `playwright.config.ts:20-67` inserts an `nvm`-installed Node ≥ 20.9.0 into the `webServer` PATH when the invoking shell's Node is too old for Next 16. Adapt the same pattern only if your app's dev server has a hard minimum-Node requirement that shells commonly miss (IDE launchers, `node@lts` on macOS). Do not port the code verbatim — port the shape:
+````
+
+### frontend-e2e-testing/mocking.md:19-19
+
+````
+Grounded reference: portal `e2e/helpers.ts:11-60` and `e2e/qualitycontrol-helpers.ts:13,84-127`.
+````
+
+### frontend-e2e-testing/mocking.md:60-60
+
+````
+(portal `e2e/helpers.ts:27-55`)
+````
+
+### frontend-e2e-testing/mocking.md:86-86
+
+````
+(portal `e2e/qualitycontrol-helpers.ts:74-122`)
+````
+
+### frontend-e2e-testing/mocking.md:118-118
+
+````
+(portal `e2e/asgt-datasets-helpers.ts:25-73`)
+````
+
+### frontend-e2e-testing/mocking.md:135-135
+
+````
+(portal `e2e/asgt-datasets.spec.ts:84-104`)
+````
+
+### frontend-e2e-testing/mocking.md:154-154
+
+````
+(portal `e2e/qualitycontrol.spec.ts:88-115`)
+````
+
+### frontend-e2e-testing/mocking.md:158-158
+
+````
+`delayMs` must be **greater than the view's own loading threshold** so the skeleton actually appears. Portal's `useDelayedLoading` waits 500 ms before showing skeletons, so tests use `1500 ms`:
+````
+
+### frontend-e2e-testing/mocking.md:168-168
+
+````
+(portal `e2e/ssn-metrics.spec.ts:75-88`)
+````
+
+### frontend-e2e-testing/mocking.md:174-175
+
+````
+- **Types mirror the real server shape**, with a comment naming the server-side source of truth (portal example: `e2e/fixtures.ts:1-9` cites `FeedbackMetricsV2Response.toObject()`; `e2e/asgt-datasets-fixtures.ts:2-8` cites `src/services/asgt/quality-distribution.ts` and `src/services/asgt/datasets.ts`).
+- **At minimum a populated success fixture**, plus zero / empty variants as needed. Numbers are chosen so **every displayed value is unique** (see `e2e/qualitycontrol-helpers.ts:37-72` — every percentage lands on a distinct visible string), which lets locators use plain `getByText("12,345")` without collision.
+````
+
+### frontend-e2e-testing/mocking.md:190-190
+
+````
+- Silently swallowing `JSON.parse` errors on `postData()` **without** falling back to an empty body — the resolver must still respond, otherwise the view hangs (see `e2e/qualitycontrol-helpers.ts:106-113` for the safe pattern: `try { … } catch { /* leave body empty */ }`).
+````
+
+### frontend-e2e-testing/mui-quirks.md:20-20
+
+````
+(portal `e2e/asgt-datasets.spec.ts:236-244` with the rationale in the comment)
+````
+
+### frontend-e2e-testing/mui-quirks.md:22-22
+
+````
+Same applies to `<Switch>` and radio-in-row patterns. Ship a `data-testid` on the row wrapper (`data-testid="drift-checkbox-row"` — `e2e/asgt-datasets.spec.ts:250-254`) so tests can target it cleanly.
+````
+
+### frontend-e2e-testing/mui-quirks.md:34-34
+
+````
+(portal `e2e/asgt-datasets.spec.ts:155-160`)
+````
+
+### frontend-e2e-testing/mui-quirks.md:47-47
+
+````
+(portal `e2e/asgt-datasets.spec.ts:98-99`)
+````
+
+### frontend-e2e-testing/mui-quirks.md:58-58
+
+````
+(portal `e2e/asgt-datasets-helpers.ts:86-93`)
+````
+
+### frontend-e2e-testing/mui-quirks.md:67-67
+
+````
+(portal `e2e/ssn-metrics.spec.ts:118-120`)
+````
+
+### frontend-e2e-testing/mui-quirks.md:79-79
+
+````
+(portal `e2e/asgt-datasets.spec.ts:41-45`)
+````
+
+### frontend-e2e-testing/mui-quirks.md:81-81
+
+````
+The value only becomes part of the form state after the `Enter` press. If the field is debounced (e.g. portal's `Datasets.tsx` has a 300 ms debounce on `datasetType`), the follow-up `waitForRequest` covers the wait — do **not** add `waitForTimeout(300)`.
+````
+
+### frontend-e2e-testing/mui-quirks.md:93-93
+
+````
+(portal `e2e/asgt-datasets.spec.ts:274-280` with the rationale in the comment)
+````
+
+### frontend-e2e-testing/mui-quirks.md:108-108
+
+````
+(portal `e2e/ssn-metrics.spec.ts:205-213`)
+````
+
+### frontend-e2e-testing/app-adaptations.md:60-60
+
+````
+await expect(page.getByText("Smartscan Feedback Metrics")).toBeVisible();
+````
+
+### frontend-e2e-testing/app-adaptations.md:63-63
+
+````
+(portal `e2e/ssn-metrics.spec.ts:24-30`)
+````
+
+### frontend-e2e-testing/app-adaptations.md:71-71
+
+````
+Security specs live alongside functional specs but use a distinct name suffix (`*.security.spec.ts`) and a helper for forging cookies (portal `e2e/security-helpers.ts:7-14`, exports `seedCookie(context, name, value, baseURL)`).
+````
+
+### frontend-e2e-testing/app-adaptations.md:91-91
+
+````
+(portal `e2e/auth-gate.security.spec.ts:10-30`)
+````
+
+### frontend-e2e-testing/app-adaptations.md:148-148
+
+````
+(portal `e2e/asgt-datasets-helpers.ts:32-39,55`)
+````
+
+### frontend-e2e-testing/assertions.md:17-17
+
+````
+(portal `e2e/qualitycontrol.spec.ts:47`, `ssn-metrics.spec.ts:87`, `asgt-datasets.spec.ts:254`)
+````
+
+### frontend-e2e-testing/assertions.md:47-47
+
+````
+(portal `e2e/ssn-metrics.spec.ts:11-15,111-121,215-219`)
+````
+
+### frontend-e2e-testing/assertions.md:66-66
+
+````
+(portal `e2e/asgt-datasets.spec.ts:91-104`)
+````
+
+### frontend-e2e-testing/assertions.md:99-99
+
+````
+(portal `e2e/ssn-metrics.spec.ts:225-273`)
+````
+
+### frontend-e2e-testing/assertions.md:114-114
+
+````
+(portal `e2e/ssn-metrics.spec.ts:178-186` and `qualitycontrol.spec.ts:143-151`)
+````
+
+### frontend-e2e-testing/assertions.md:126-126
+
+````
+(portal `e2e/asgt-datasets.spec.ts:101-102,132-133,161-162`)
+````
+
+### frontend-e2e-testing/assertions.md:137-137
+
+````
+(portal `e2e/helpers.ts:59`)
+````
+
+### frontend-e2e-testing/assertions.md:145-145
+
+````
+(portal `e2e/asgt-datasets-helpers.ts:79-80`)
+````
+
+### frontend-e2e-testing/assertions.md:159-159
+
+````
+(portal `e2e/asgt-datasets-helpers.ts:78-80`)
+````
+
+### frontend-e2e-testing/locators.md:24-24
+
+````
+(portal `e2e/ssn-metrics.spec.ts:42-48`)
+````
+
+### frontend-e2e-testing/locators.md:36-36
+
+````
+(portal `e2e/ssn-metrics.spec.ts:96-100`)
+````
+
+### frontend-e2e-testing/locators.md:42-42
+
+````
+(portal `e2e/qualitycontrol.spec.ts:220-221,243-245`)
+````
+
+### frontend-e2e-testing/locators.md:50-50
+
+````
+(portal `e2e/ssn-metrics.spec.ts:205-213`)
+````
+
+### frontend-e2e-testing/locators.md:58-60
+
+````
+- **Charts and their internals** — no ARIA for SVG bars or Nivo stack keys. Portal: `data-testid="histogram-chart-wrapper"`, `data-testid="hist-bar-decile-3-20+"` (see `e2e/asgt-datasets.spec.ts:17,263`).
+- **State attributes on the same element** — pair a `data-testid` with a `data-*` attribute for behavioural assertions: `page.getByTestId("histogram-chart-wrapper").toHaveAttribute("data-drift-mode", "true")` (`e2e/asgt-datasets.spec.ts:254`).
+- **Non-semantic containers** — filter card, drift crumb, drift-back link, etc.: `data-testid="filter-card"`, `data-testid="drift-crumb-current"` (`e2e/asgt-datasets.spec.ts:170-177,267`).
+````
+
+### frontend-e2e-testing/locators.md:67-67
+
+````
+  (portal `e2e/asgt-datasets.spec.ts:119-124`)
+````
+
+### frontend-e2e-testing/locators.md:81-81
+
+````
+(portal `e2e/asgt-datasets.spec.ts:119-124` with the rationale in the comment)
+````
+
+### frontend-e2e-testing/structure.md:64-64
+
+````
+- **CI knobs** — `forbidOnly: !!process.env.CI`, `retries: process.env.CI ? 1 : 0`, `reporter: CI ? "list" : [["list"], ["html", { open: "never" }]]`. One Chromium project is enough for portal-style suites.
+````
+
+### frontend-e2e-testing/structure.md:67-67
+
+````
+### Dual-mode (SSR-auth with a security suite) — portal reference
+````
+
+### frontend-e2e-testing/structure.md:72-72
+
+````
+// playwright.config.ts:69-74
+````
+
+### frontend-e2e-testing/structure.md:77-77
+
+````
+// playwright.config.ts:85-97
+````
+
+### frontend-e2e-testing/structure.md:92-92
+
+````
+// playwright.config.ts:98-104
+````
+
+### frontend-e2e-testing/mocking.md:73-73
+
+````
+await page.route(ANNOTATION_GLOB, async (route) => {
+````
+
+### frontend-e2e-testing/mocking.md:77-79
+
+````
+  let body: AnnotationRequestBody = {};
+  try {
+    body = JSON.parse(route.request().postData() || "{}") as AnnotationRequestBody;
+````
+
+### frontend-e2e-testing/locators.md:68-68
+
+````
+- **Native inputs whose accessible name is not unique enough** — e.g. two MUI Autocomplete inputs on the page. Portal tags one with `data-testid="dataset-type-select"` so the helper can target it precisely (`e2e/asgt-datasets.spec.ts:61-64`).
+````
+
+### frontend-e2e-testing/app-adaptations.md:69-69
+
+````
+SSR-auth apps have an additional need: prove the gate **rejects the wrong request**, not just that the happy path renders. These tests must run against the **real gate**, i.e. with the seam turned **off**. Portal solves this with a two-mode Playwright config that flips both the env file and the spec selection — see @structure.md for the config shape.
+````
+
+### frontend-e2e-testing/app-adaptations.md:105-105
+
+````
+| Next.js (portal) | `npx next dev --port ${PORT}` | `NEXT_PUBLIC_*` (compile-time inline) |
+````
+
+### frontend-e2e-testing/app-adaptations.md:161-161
+
+````
+4. Create `.env.e2e` at the app root with the seam flag plus any dummy config the app requires at import time (Firebase dummies, env-name renders, SSR flag source path, …).
+````
+
 ## annotation-tool (vml)
 
 ### frontend-e2e-testing/app-adaptations.md:40-53
@@ -240,6 +587,52 @@ timeout: 120_000,                          // canvas specs run ~30s uncontended,
 
 ````
 **In this repo:** Use `useErrorSnackbar` (from `ErrorSnackbarContext`) and `useSuccessSnackbar` (from `SuccessSnackbarContext`). Do not create a new snackbar implementation:
+````
+
+### frontend-e2e-testing/cross-platform.md:34-36
+
+````
+await page.keyboard.down("Alt");   // standard-fields-annotate.spec.ts:180
+await page.keyboard.down("Shift"); // purchase-lines-annotate.spec.ts:3414
+await page.keyboard.press("Enter");// standard-fields-edit.spec.ts:277
+````
+
+### frontend-e2e-testing/cross-platform.md:99-99
+
+````
+// Bounding-box click by absolute position — standard-fields-annotate.spec.ts:70-78
+````
+
+### frontend-e2e-testing/cross-platform.md:102-103
+
+````
+// Grid-cell selection inside the scroll container div.dvn-scroller —
+// purchase-lines-annotate.spec.ts:2469-2483
+````
+
+### frontend-e2e-testing/cross-platform.md:107-107
+
+````
+- The fixed viewport (`playwright.config.ts:38` — 1800×1012) removes viewport-size drift but **does not** remove scrollbar-width drift inside a scroller.
+````
+
+### frontend-e2e-testing/cross-platform.md:110-110
+
+````
+- **Watch-out, not yet mitigated:** the suite currently uses raw `position: { x, y }` inside `div.dvn-scroller`. If a coordinate test passes locally but mis-clicks on CI, scrollbar width is the first suspect.
+````
+
+### frontend-e2e-testing/cross-platform.md:116-117
+
+````
+- **Date input masks are locale-shaped.** `tasks-sorting.spec.ts:170` types `dateFromInput.pressSequentially("06202025")` — that's `MM/DD/YYYY` (US). If the picker's mask follows a different locale on CI, the same digits parse to a different date and the count/order assertion breaks.
+- **Displayed dates / currency / numbers.** Fixtures carry ISO values (`document_date: "2021-01-01"` — standard-fields-annotate) that the app renders through locale/TZ formatting; a UTC-vs-local offset can shift a displayed day.
+````
+
+### frontend-e2e-testing/cross-platform.md:130-130
+
+````
+The config currently sets **neither** (`playwright.config.ts:50-55`), so the suite inherits the host's TZ/locale today — a latent Mac↔Linux divergence waiting on the first date/format/sort assertion that matters.
 ````
 
 ## Workspace-specific

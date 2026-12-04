@@ -148,7 +148,7 @@ await expect(page.getByText("12,345", { exact: true })).toBeVisible();
 
 ### Loading Skeleton
 
-`delayMs` must be **greater than the view's own loading threshold** so the skeleton actually appears. If the view's `useDelayedLoading` hook waits 500 ms before showing skeletons, so tests use `1500 ms`:
+`delayMs` must be **greater than the view's own loading threshold** so the skeleton actually appears. If the view's `useDelayedLoading` hook waits 500 ms before showing skeletons, tests use `1500 ms`:
 
 ```ts
 await mockMetrics(page, { body: successResponse, delayMs: 1500 });
