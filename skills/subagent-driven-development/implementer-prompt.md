@@ -36,6 +36,8 @@ Task tool (general-purpose):
     5. Self-review (see below)
     6. Report back
 
+    If the `vmlpowers-frontend` plugin is installed: UI design decisions come from the approved spec (the `vmlpowers-frontend:designing-frontend-ui` design gate's *Gate already satisfied* case) — do not run the design gate. If your task needs UI design the spec doesn't cover, stop and report instead of designing.
+
     Work from: [directory]
 
     **While you work:** If you encounter something unexpected or unclear, **ask questions**.

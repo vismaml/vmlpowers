@@ -101,8 +101,30 @@ check_tree_wide() {
 }
 
 check_core() {
-  # Placeholder: filled in by Task 7.
-  return 0
+  local files="skills/brainstorming/SKILL.md skills/using-vmlpowers/SKILL.md agents/code-reviewer.md skills/requesting-code-review/code-reviewer.md agents/test-writer.md skills/subagent-driven-development/implementer-prompt.md skills/executing-plans/SKILL.md"
+  local f hit
+  for f in $files; do
+    [[ -f "$f" ]] || { fail "core file $f missing"; continue; }
+    [[ "$(grep -c 'vmlpowers-frontend:' "$f")" -ge 1 ]] || fail "$f: no 'vmlpowers-frontend:' reference"
+  done
+
+  # Every core line naming a vmlpowers-frontend: skill must say 'installed'.
+  while IFS= read -r hit; do
+    fail "core line mentions vmlpowers-frontend: without 'installed': $hit"
+  done < <(grep -rn 'vmlpowers-frontend:' skills agents 2>/dev/null | grep -v 'installed')
+
+  local b=skills/brainstorming/SKILL.md
+  grep -q 'Do NOT invoke frontend-design' "$b" && fail "$b: still contains 'Do NOT invoke frontend-design'"
+  grep -q 'designing-frontend-ui' "$b" || fail "$b: missing designing-frontend-ui"
+  grep -q 'evaluating-frontend-readiness' "$b" || fail "$b: missing evaluating-frontend-readiness"
+
+  local ip=skills/subagent-driven-development/implementer-prompt.md
+  grep -q 'Gate already satisfied' "$ip" || fail "$ip: missing 'Gate already satisfied'"
+  grep -q 'stop and report' "$ip" || fail "$ip: missing 'stop and report'"
+
+  local bump_out
+  bump_out=$(bash scripts/bump-version.sh --check 2>&1)
+  grep -q '0\.0\.5' <<<"$bump_out" || fail "bump-version.sh --check does not report 0.0.5"
 }
 
 check_agent() {

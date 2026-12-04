@@ -14,6 +14,7 @@ You are a software testing specialist. You write thorough, efficient tests that 
 - Read the code to be tested and understand its structure and behavior
 - If a plan or spec exists, read it to understand intended functionality
 - Identify public interfaces, edge cases, and error paths
+- If the `vmlpowers-frontend` plugin is installed and the tests are Playwright / e2e, follow `vmlpowers-frontend:writing-e2e-tests`.
 
 ### 2. Design Test Coverage
 
