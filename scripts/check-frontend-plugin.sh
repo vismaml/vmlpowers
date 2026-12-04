@@ -42,11 +42,15 @@ check_skill() {
   fi
 
   local name desc
-  name=$(sed -n 's/^name:[[:space:]]*//p' "$md" | head -n1)
-  desc=$(sed -n 's/^description:[[:space:]]*//p' "$md" | head -n1)
+  # Only look inside the first '---' frontmatter block.
+  local fm
+  fm=$(awk '/^---[[:space:]]*$/ { n++; next } n == 1 { print } n >= 2 { exit }' "$md")
+  name=$(printf '%s\n' "$fm" | sed -n 's/^name:[[:space:]]*//p' | head -n1)
+  desc=$(printf '%s\n' "$fm" | sed -n 's/^description:[[:space:]]*//p' | head -n1)
   [[ "$name" == "$s" ]] || fail "$md: frontmatter name is '$name', expected '$s'"
   [[ "$desc" == "Use when"* ]] || fail "$md: description does not start with 'Use when'"
-  grep -q '^user-invocable' "$md" && fail "$md: has user-invocable line"
+  [[ ${#desc} -le 1024 ]] || fail "$md: description is ${#desc} chars, max 1024"
+  printf '%s\n' "$fm" | grep -q '^user-invocable' && fail "$md: has user-invocable line"
   grep -q '^## Activation' "$md" && fail "$md: has '## Activation' section"
 
   local hit
