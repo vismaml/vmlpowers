@@ -14,7 +14,7 @@ Inside a diagram, this file overrides the general rules:
 | Radius 0 (`corporate-id.md`) | Container nodes have an 8px radius |
 | Dashed border means disabled (`states.md`) | Dashed outline means intended future service. The disabled cue does not apply |
 
-Everything else still applies: text contrast, the type tokens, no gradients.
+Everything else still applies: text contrast, the type tokens, no visible colour gradients (CSS gradient functions only as the dot and solid-fill technique in `corporate-id.md`).
 
 ## Rules
 

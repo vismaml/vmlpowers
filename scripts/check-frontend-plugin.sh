@@ -57,7 +57,18 @@ check_auda_tools() {
   if ! command -v node >/dev/null 2>&1; then
     fail "node not found; cannot run contrast-check.mjs --all"
   else
-    node "$dir/contrast-check.mjs" --all >/dev/null || fail "$dir/contrast-check.mjs --all self-test failed"
+    local out rc
+    out=$(node "$dir/contrast-check.mjs" --all 2>&1) || fail "$dir/contrast-check.mjs --all self-test failed:
+$(printf '%s\n' "$out" | grep -E '^FAIL' || printf '%s\n' "$out")"
+    # CLI contract: the entry guard must not fail open (exit codes 1, 1, 2).
+    local args want
+    for args in "ink blue-3|1" "blue-7 blue-3 --size body-24|1" "nope surface|2"; do
+      want="${args##*|}"
+      rc=0
+      # shellcheck disable=SC2086
+      node "$dir/contrast-check.mjs" ${args%|*} >/dev/null 2>&1 || rc=$?
+      [[ "$rc" == "$want" ]] || fail "$dir/contrast-check.mjs ${args%|*} exited $rc, expected $want"
+    done
   fi
 }
 

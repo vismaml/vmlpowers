@@ -1,13 +1,13 @@
 # Colour and contrast
 
-Rules first. Token names are in `tokens.css`. The checker is `contrast-check.mjs`.
+Rules first. Token names are in `tokens.css`. The checker is `contrast-check.mjs`. It lives in this skill's base directory: run it as `node <skill-dir>/contrast-check.mjs`.
 
 ## Hard rules
 
 1. Page is `surface` (grey-9), cards are `surface-subtle` (grey-8), headlines, nav, rules and strokes are `ink` (grey-1), running text is `text-body` (grey-2), meta text is `text-muted` (grey-4).
 2. Colour enters only as one solid field or one small chart mark at a time. One hue per element. Never two hues touching. Never one hue for more than one role in a view.
 3. A view is one page section (a full-width band, the web version of one deck slide). Each section of a scrolling page may carry its own single colour field.
-4. No dark theme. No beige or cream grounds. No gradients, especially purple "AI gradients". Headings in sentence case.
+4. No dark theme. No beige or cream grounds. No visible colour gradients, especially purple "AI gradients"; CSS gradient functions only as the dot and solid-fill technique in `corporate-id.md`. Headings in sentence case.
 5. Exception: inside diagrams, several ramp fills by role are allowed. See `diagrams.md`.
 6. Run `contrast-check.mjs` before using any pairing not in the table below.
 
@@ -33,7 +33,7 @@ Steps 0-9. Step 0 is black, 9 is white. Halves: steps 0-4 dark, 5-9 light. Hex v
 | red-1 to red-8 | 1-8 | Hue ramp. red-1 is a dark brick tile ground |
 | hue steps 2-6 | 2-6 | Manual lists only "ink on it / white on it" ratios. Use the checker, not memory |
 
-Off-ramp `chart-*` tokens (`chart-ochre`, `chart-near-black`, `chart-teal-fill`, `chart-teal-line`) have no ramp step. They are open points (see `open-points.md`). Use them for chart marks only, never for text. The checker cannot apply the half rule to them.
+Off-ramp `chart-*` tokens (`chart-ochre`, `chart-near-black`, `chart-teal-fill`, `chart-teal-line`) have no ramp step. They are open points (see `open-points.md`). Use them for chart marks only, never for text. The checker has no half rule for them: text, large text and `--focus` always FAIL, and `--ui` is WCAG-only.
 
 ## Three tiers
 
@@ -42,6 +42,7 @@ Off-ramp `chart-*` tokens (`chart-ochre`, `chart-near-black`, `chart-teal-fill`,
 Both must pass:
 - Opposite halves: ground in steps 0-4 means content in 5-9, and the other way round.
 - WCAG ratio: 4.5:1 small text, 3:1 large text, 3:1 focus rings.
+- Icons: opposite half + 3:1, check with `--focus` (WCAG 1.4.11).
 
 Large text means rendered at 24px or more. auda uses Regular 400 only, so the bold-18.5px route does not exist.
 
@@ -61,7 +62,7 @@ WCAG 1.4.11 only: 3:1 against the adjacent colour when the line identifies a UI 
 
 Surfaces may stay in the same half, but must be separated by an ink border or rule, or by a difference of 2 or more ramp steps. Never separate by a 1-step fill change alone.
 
-One exception (user's choice): a `surface-subtle` grey-8 card, or a step-8 hue card, may sit borderless on the white page when at least the 32px spacing step separates it from every neighbouring surface. The gap marks the edge. The exception covers only step-8 cards on white. Any other 1-step pairing still needs a border or a 2-step difference. Two step-8 cards 16px apart are not exempt: use 32px or a border. Content inside those cards still follows tier 1.
+One exception (user's choice): a `surface-subtle` grey-8 card, or a step-8 hue card, may sit borderless on the white page when at least the `--space-32` step (32px at 1920, 20px at 375) separates it from every neighbouring surface. The gap marks the edge. The exception covers only step-8 cards on white. Any other 1-step pairing still needs a border or a 2-step difference. Two step-8 cards 16px apart are not exempt: use `--space-32` or a border. Content inside those cards still follows tier 1.
 
 ## Correction to the manual
 
@@ -69,7 +70,7 @@ The manual allows blue-7 text on blue-3 "at 18px or larger". At 4.17:1 that is l
 
 ## Checker
 
-`node contrast-check.mjs <fg> <bg> [--size <px|type-token>] [--ui] [--focus]`. fg and bg are token names or hex. Exit 0 pass, 1 fail, 2 bad input. Without flags it tests small text. `--size 24` or more tests large text. `--ui` tests the lines tier. `--focus` tests focus rings (opposite halves and 3:1). Prefer token names: hex input has no ramp step, so the half rule is reported "not checked" and the checker warns.
+`node contrast-check.mjs <fg> <bg> [--size <px|type-token>] [--ui] [--focus]`. fg and bg are token names or hex. Exit 0 pass, 1 fail, 2 bad input (including `--ui` with `--focus`). Token names may carry a leading `--` (`--ink`). The last output line is `verdict (<tier>): PASS|FAIL` and matches the exit code; with `--size` a `size:` line shows the evaluated px. Without flags it tests small text. `--size 24` or more tests large text. `--ui` tests the lines tier. `--focus` tests focus rings (opposite halves and 3:1). Prefer token names: hex input has no ramp step, so the half rule is reported "not checked" and the checker warns.
 
 | Command | Result |
 |---|---|

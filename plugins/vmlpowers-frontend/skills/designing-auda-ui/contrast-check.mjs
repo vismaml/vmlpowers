@@ -2,7 +2,7 @@
 // Auda contrast checker. Usage:
 //   node contrast-check.mjs <fg> <bg> [--size <px|type-token>] [--ui] [--focus]
 //   node contrast-check.mjs --all
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const base = [
@@ -115,11 +115,11 @@ export function ratio(a, b) {
 class InputError extends Error {}
 
 function resolve(input, tokens, css) {
-  if (/^#[0-9a-fA-F]{6}$/.test(input)) return { name: input, hex: input.toUpperCase(), step: null };
+  if (/^#[0-9a-fA-F]{6}$/.test(input)) return { name: input, hex: input.toUpperCase(), step: null, isHex: true };
   if (input.startsWith('#')) throw new InputError(`bad hex: ${input}`);
   const hex = tokens.get(input);
   if (!hex) throw new InputError(`unknown token: ${input}`);
-  return { name: input, hex, step: stepOf(input, css) };
+  return { name: input, hex, step: stepOf(input, css), isHex: false };
 }
 
 const half = (s) => (s.step <= 4 ? 'dark' : 'light');
@@ -131,7 +131,9 @@ export function verdict(fg, bg, { size = 0, ui = false, focus = false } = {}, cs
   const b = resolve(bg, tokens, css);
   const r = ratio(f.hex, b.hex);
   const checked = !!(f.step && b.step);
-  const halves = checked ? half(f.step) !== half(b.step) : true;
+  // A named token with no ramp step (chart-*) is for chart marks only: never text or focus.
+  const offRamp = [f, b].some((s) => !s.isHex && !s.step);
+  const halves = checked ? half(f.step) !== half(b.step) : !offRamp;
   const floored = Math.floor(r * 100) / 100;
   const small = halves && r >= 4.5;
   const large = halves && r >= 3;
@@ -139,7 +141,7 @@ export function verdict(fg, bg, { size = 0, ui = false, focus = false } = {}, cs
   const focusPass = halves && r >= 3;
   const isLarge = size >= 24;
   const pass = focus ? focusPass : ui ? uiPass : isLarge ? large : small;
-  return { ratio: r, floored, halves, checked, f, b, small, large, ui: uiPass, focus: focusPass, pass };
+  return { ratio: r, floored, halves, checked, offRamp, f, b, small, large, ui: uiPass, focus: focusPass, pass };
 }
 
 function sizeOf(arg, css) {
@@ -157,27 +159,37 @@ function runPair(argv) {
     if (argv[i] === '--size') sizeArg = argv[++i];
     else if (argv[i] === '--ui') ui = true;
     else if (argv[i] === '--focus') focus = true;
-    else pos.push(argv[i]);
+    else pos.push(argv[i].replace(/^--(?=[a-z])/, ''));
   }
+  if (ui && focus) throw new InputError('--ui and --focus cannot be combined: pick one tier');
   if (pos.length !== 2 || (argv.includes('--size') && sizeArg === undefined)) throw new InputError('usage: contrast-check.mjs <fg> <bg> [--size <px|type-token>] [--ui] [--focus] | --all');
   const css = tokensText();
   const size = sizeArg ? sizeOf(sizeArg, css) : 0;
   const v = verdict(pos[0], pos[1], { size, ui, focus }, css);
   const pf = (x) => (x ? 'PASS' : 'FAIL');
   const line = (s) => (s.step ? `${s.name} step ${s.step.step} (${half(s.step)} half)` : `${s.name} (no ramp step)`);
+  const tier = focus ? 'focus' : ui ? 'ui' : size >= 24 ? 'large text' : 'small text';
+  const nr = (t) => (t === tier ? '' : ' (not requested)');
   console.log(`ratio ${v.floored.toFixed(2)}:1`);
   console.log(`fg ${line(v.f)}`);
   console.log(`bg ${line(v.b)}`);
-  console.log(`opposite halves: ${v.checked ? (v.halves ? 'yes' : 'no') : 'not checked (hex input)'}`);
-  console.log(`small text 4.5:1: ${pf(v.small)}`);
-  console.log(`large text ≥24px 3:1: ${pf(v.large)}`);
-  console.log(`ui 3:1: ${pf(v.ui)}`);
-  console.log(`focus ring (halves + 3:1): ${pf(v.focus)}`);
-  if (!v.checked) console.log('warning: half rule not checked; use token names');
+  if (sizeArg) console.log(`size: ${sizeArg} → ${size}px${/^\d/.test(sizeArg) ? '' : ' at 375'} (${size >= 24 ? 'large' : 'small'} text)`);
+  console.log(`opposite halves: ${v.checked ? (v.halves ? 'yes' : 'no') : v.offRamp ? 'not checked (no ramp step)' : 'not checked (hex input)'}`);
+  console.log(`small text 4.5:1: ${pf(v.small)}${nr('small text')}`);
+  console.log(`large text ≥24px 3:1: ${pf(v.large)}${nr('large text')}`);
+  console.log(`ui 3:1: ${pf(v.ui)}${nr('ui')}`);
+  console.log(`focus ring (halves + 3:1): ${pf(v.focus)}${nr('focus')}`);
+  if (v.offRamp) console.log('warning: off-ramp token (chart marks only): text, large text and focus fail; only --ui is checked');
+  else if (!v.checked) console.log('warning: half rule not checked (hex input); use token names');
+  console.log(`verdict (${tier}): ${pf(v.pass)}`);
   return v.pass ? 0 : 1;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+const isCli = (() => {
+  try { return !!process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1]); } catch { return false; }
+})();
+
+if (isCli) {
   try {
     process.exit(process.argv[2] === '--all' ? runAll() : runPair(process.argv.slice(2)));
   } catch (e) {

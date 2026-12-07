@@ -5,7 +5,7 @@ description: Use when designing, building, styling or reviewing anything for aud
 
 # Designing auda UI
 
-auda (auda.dev) is monochrome: black ink on white paper, colour only as one solid field at a time, square corners, Geist Regular, strict spacing steps and greyscale images. This skill is the auda design manual in text form, with every value in `tokens.css` and a contrast checker, `contrast-check.mjs`, that proves each pairing instead of eyeballing it. The hard rules below are the summary. The topic files hold the detail and the reasons. Values the manual does not give are marked *derived* and listed in `open-points.md`.
+auda (auda.dev) is monochrome: black ink on white paper, colour only as one solid field at a time, square corners, Geist Regular, strict spacing steps and greyscale images. This skill is the auda design manual in text form, with every value in `tokens.css` and a contrast checker, `contrast-check.mjs` (in this skill's base directory, run as `node <skill-dir>/contrast-check.mjs`), that proves each pairing instead of eyeballing it. The hard rules below are the summary. The topic files hold the detail and the reasons. Values the manual does not give are marked *derived* and listed in `open-points.md`.
 
 ## Hard rules
 
@@ -13,15 +13,15 @@ auda (auda.dev) is monochrome: black ink on white paper, colour only as one soli
 2. Content on its ground (text, icons, focus rings, text over images) sits in the opposite ramp half (steps 0-4 vs 5-9) and passes WCAG: 4.5:1 small text, 3:1 large text (24px or more at 375px: only `display-*` and `heading-*` tokens), 3:1 focus.
 3. Lines and decoration (borders, dividers, outlines) need 3:1 against the adjacent colour (`--ui`), no half rule.
 4. Surface on surface needs an `ink` border or a 2-step difference. Only exception: a borderless step-8 card (`surface-subtle` or a hue's step 8) on white with at least `space-32` to every neighbouring surface.
-5. No text lighter than `text-muted` (grey-4). grey-5 is never text. Never ink on `blue-3` or darker hue steps.
-6. Always run `node contrast-check.mjs <fg> <bg> [--size <token>] [--ui|--focus]` for any pairing not already in `colour-and-contrast.md`, and pass the type token, not a px size.
+5. On light grounds, no text lighter than `text-muted` (grey-4). grey-5 is never text. Never ink on `blue-3` or darker hue steps.
+6. Always run `node <skill-dir>/contrast-check.mjs <fg> <bg> [--size <token>] [--ui|--focus]` for any pairing not already in `colour-and-contrast.md`, and pass the type token, not a px size.
 7. Only `--space-*` tokens for margin, padding and gap; no raw px or rem (15px becomes `space-16`). Components set no outer margin.
 8. Images are greyscale, or greyscale plus one single-hue overlay. Text over an image gets a scrim or panel and a checked ratio.
 9. Geist and Geist Mono at 400 only, never bolder. Platypi Light italic only for eyebrows, figure labels and bylines. Fraunces italic only for diagram node labels (`typography.md`). Tracking 0, `--text-*` tokens only. Hierarchy from size, whitespace and rules, never weight. Sentence case.
-10. Radius 0. Circles only for point-like diagram nodes and swatches.
+10. Radius 0. Circles only for point-like diagram nodes, bank-logo nodes and swatches.
 11. Never `border-style: dotted`. Dots are radial-gradient circles at the manual's pitch (`corporate-id.md`).
 12. The logotype is the official SVG only. None exists yet, so leave the labelled placeholder slot. Never set "auda" in type or draw a stand-in.
-13. No gradients, no dark theme, no beige or cream grounds.
+13. No visible colour gradients; CSS gradient functions only as the dot and solid-fill technique in `corporate-id.md`. No dark theme, no beige or cream grounds.
 14. Derived values are flagged as *derived* where you use them, never presented as brand.
 
 Token names (from `tokens.css`, use them even if you cannot open it): colours `--<ramp>-<0-9>` for grey, blue, green, yellow, red, plus `--ink`, `--text-body`, `--text-muted`, `--surface`, `--surface-subtle`. Space `--space-4`, `-8`, `-12`, `-16`, `-20`, `-24`, `-32`, `-40`, `-52`, `-72`. Type pairs `--text-<name>-size` and `--text-<name>-lh` for `display-96`, `display-88`, `heading-72`, `heading-60`, `heading-48`, `heading-40`, `body-32`, `body-24`, `body-20`, `body-18`, `mono-18`, `accent-32`, `accent-25`, `accent-21`, `diagram-36`. Faces `--font-sans`, `--font-mono`, `--font-accent`, `--font-diagram`. Card padding is `--space-32`, group to group `--space-32`, heading to text `--space-24` (*derived*).
@@ -46,7 +46,7 @@ Token names (from `tokens.css`, use them even if you cannot open it): colours `-
 
 ## Red flags
 
-Seen in baseline runs without this skill. Each one means stop and apply the rule.
+Seen in baseline runs or predicted, without this skill. Each one means stop and apply the rule.
 
 | Thought or code | Reality |
 |---|---|

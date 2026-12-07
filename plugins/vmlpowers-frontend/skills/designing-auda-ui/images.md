@@ -49,8 +49,9 @@ Keep image tones inside the palette. Clamp the black point and contrast so a pho
 
 Text over an image is content on a ground (tier 1 in `colour-and-contrast.md`).
 - Put a scrim or a solid panel between image and text. Never set text on a bare photo.
+- The scrim or panel is ink, grey or white, never a second hue.
 - Check against the darkest part (for light text) or lightest part (for dark text) of the image behind the letters. Sample that pixel and pass it as hex.
-- The hex has no ramp step, so the half rule is "not checked": pick a token for the text that is in the opposite half of the sampled tone yourself.
+- The hex has no ramp step, so the half rule is "not checked". Place the sampled hex in a half yourself: grey-5 `#818180` or lighter counts as the light half, grey-4 `#686867` or darker as the dark half (between the two, use the nearer step). Then pick a token in the opposite half and check it against the sampled hex.
 
 ```bash
 node contrast-check.mjs surface "#4F4F4E" --size body-24   # sampled hex behind the text

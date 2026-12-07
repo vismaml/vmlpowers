@@ -7,7 +7,7 @@ Rules first. Token names are in `tokens.css`. The step scale is *derived* from t
 1. Use only `--space-*` tokens for margin, padding and gap. No raw px or rem.
 2. Components set no outer margin. The parent spaces its children with `gap` or a stack layout (a flex or grid column with `gap`).
 3. Space inside a group is smaller than space between groups. Use the relation table below; do not invent pairings.
-4. Rectangles are square (`--radius: 0`). Circles only for diagram nodes and swatches.
+4. Rectangles are square (`--radius: 0`). Circles only for diagram nodes, bank-logo nodes and swatches.
 5. A borderless step-8 card needs `--space-32` between it and every neighbouring surface. Two such cards at `--space-16` fail. Use `--space-32` or a border. The rule is in `colour-and-contrast.md`, tier 3.
 
 ## Scale
