@@ -1,11 +1,12 @@
 # vmlpowers-frontend
 
-Frontend skills for vmlpowers. This plugin holds four skills and one agent:
+Frontend skills for vmlpowers. This plugin holds five skills and one agent:
 
 - `writing-frontend-code`: VML frontend coding conventions
 - `designing-frontend-ui`: UI design gate
 - `writing-e2e-tests`: Playwright end-to-end tests
 - `evaluating-frontend-readiness`: frontend readiness evaluation
+- `designing-auda-ui`: auda (auda.dev) brand rules, tokens and contrast checker
 - `frontend-auditor` agent: audits frontend code against the skills
 
 ## Install

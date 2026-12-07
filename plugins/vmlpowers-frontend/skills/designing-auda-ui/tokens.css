@@ -1,0 +1,147 @@
+/* Auda design tokens. Values read from the Auda design manual unless marked derived. */
+:root {
+  /* Colour ramps: step 0 is black, 9 is white. Steps 0-4 are the dark half, 5-9 the light half. */
+  --grey-0: #000000;
+  --grey-1: #1D1D1B;
+  --grey-2: #363634;
+  --grey-3: #4F4F4E;
+  --grey-4: #686867;
+  --grey-5: #818180;
+  --grey-6: #B4B4B3;
+  --grey-7: #E6E6E6;
+  --grey-8: #F3F3F3;
+  --grey-9: #FFFFFF;
+
+  --blue-0: #000000;
+  --blue-1: #20343D;
+  --blue-2: #305162;
+  --blue-3: #44728B;
+  --blue-4: #578AB1;
+  --blue-5: #7BAAC5;
+  --blue-6: #9CCFDC;
+  --blue-7: #D1ECE3;
+  --blue-8: #EBF7F3;
+  --blue-9: #FFFFFF;
+
+  --green-0: #000000;
+  --green-1: #263613;
+  --green-2: #3A541A;
+  --green-3: #527725;
+  --green-4: #669219;
+  --green-5: #97AD41;
+  --green-6: #C3CE73;
+  --green-7: #E1EDA6;
+  --green-8: #F2F7D8;
+  --green-9: #FFFFFF;
+
+  --yellow-0: #000000;
+  --yellow-1: #3F2E0D;
+  --yellow-2: #634810;
+  --yellow-3: #8E6607;
+  --yellow-4: #AB7D0B;
+  --yellow-5: #C89F23;
+  --yellow-6: #DDC670;
+  --yellow-7: #F0E6BA;
+  --yellow-8: #F9F4E0;
+  --yellow-9: #FFFFFF;
+
+  --red-0: #000000;
+  --red-1: #5B1B10;
+  --red-2: #922410;
+  --red-3: #CC3217;
+  --red-4: #D85F4F;
+  --red-5: #E78B82;
+  --red-6: #EEBAB7;
+  --red-7: #F8E1E0;
+  --red-8: #FBF2F2;
+  --red-9: #FFFFFF;
+
+  /* Semantic aliases */
+  --ink: var(--grey-1);
+  --text-body: var(--grey-2);
+  --text-muted: var(--grey-4);
+  --surface: var(--grey-9);
+  --surface-subtle: var(--grey-8);
+  --accent-banner-blue: var(--blue-3);
+  --accent-banner-lime: var(--green-7);
+
+  /* Off-ramp chart colours (no ramp step; flagged open) */
+  --chart-ochre: #BA7A00;
+  --chart-near-black: #0C0C0C;
+  --chart-teal-fill: #7DD1DC;
+  --chart-teal-line: #1A748B;
+
+  /* Fonts */
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-accent: "Platypi", Georgia, serif; /* Light 300, italic */
+  --font-diagram: "Fraunces", Georgia, serif; /* italic, 400 used, ~420 unconfirmed */
+
+  /* Spacing: px at the 1920 reference width. Steps 20 and below are fixed. */
+  /* derived — confirm with designer */ /* fluid minimums at 375px */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: clamp(16px, 14.0583px + 0.5178vw, 24px);
+  --space-32: clamp(20px, 17.0874px + 0.7767vw, 32px);
+  --space-40: clamp(24px, 20.1165px + 1.0356vw, 40px);
+  --space-52: clamp(32px, 27.1456px + 1.2945vw, 52px);
+  --space-72: clamp(40px, 32.233px + 2.0712vw, 72px);
+
+  /* Type: size and line height at 1920 from the manual; minimums at 375px */
+  /* derived — confirm with designer */ /* minimums at 375px */
+  --text-display-96-size: clamp(40px, 26.4078px + 3.6246vw, 96px);
+  --text-display-96-lh: 1.083;
+  --text-display-88-size: clamp(36px, 23.3786px + 3.3657vw, 88px);
+  --text-display-88-lh: 1.091;
+  --text-heading-72-size: clamp(32px, 22.2913px + 2.589vw, 72px);
+  --text-heading-72-lh: 1.111;
+  --text-heading-60-size: clamp(28px, 20.233px + 2.0712vw, 60px);
+  --text-heading-60-lh: 1.2;
+  --text-heading-48-size: clamp(26px, 20.6602px + 1.4239vw, 48px);
+  --text-heading-48-lh: 1.146;
+  --text-heading-40-size: clamp(24px, 20.1165px + 1.0356vw, 40px);
+  --text-heading-40-lh: 1.15;
+  --text-body-32-size: clamp(20px, 17.0874px + 0.7767vw, 32px);
+  --text-body-32-lh: 1.5;
+  --text-body-24-size: clamp(18px, 16.5437px + 0.3883vw, 24px);
+  --text-body-24-lh: 1.417;
+  --text-body-20-size: clamp(17px, 16.2718px + 0.1942vw, 20px);
+  --text-body-20-lh: 1.4;
+  --text-body-18-size: clamp(16px, 15.5146px + 0.1294vw, 18px);
+  --text-body-18-lh: 1.556;
+  --text-mono-18-size: clamp(16px, 15.5146px + 0.1294vw, 18px);
+  --text-mono-18-lh: 1.444;
+  --text-accent-32-size: clamp(20px, 17.0874px + 0.7767vw, 32px);
+  --text-accent-32-lh: 1.313;
+  --text-accent-25-size: clamp(18px, 16.301px + 0.4531vw, 25px);
+  --text-accent-25-lh: 1.36;
+  --text-accent-21-size: clamp(16px, 14.7864px + 0.3236vw, 21px);
+  --text-accent-21-lh: 1.333;
+  --text-diagram-36-size: clamp(20px, 16.1165px + 1.0356vw, 36px);
+  --text-diagram-36-lh: 1.444;
+
+  /* Rule geometry in px (manual pages 16-17) */
+  --rule-heavy: 8px;
+  --rule-thin: 4px;
+  --rule-dot-thin: 5px;
+  --rule-pitch: 16px;
+  --rule-offset: 19.7px;
+  --rule-heavy-article: 3.94px;
+  --rule-thin-article: 1.97px;
+  --rule-pitch-article: 21px;
+  --rule-offset-article: 10.5px;
+  --rule-nav-dot: 2.5px;
+  --rule-nav-pitch: 8.19px;
+  --rule-viewall-dot: 5px;
+  --rule-viewall-pitch: 10.47px;
+  --rule-frame-outer: 5px;
+  --rule-frame-inner: 2.5px;
+  --frame-outer-inset: 52px;
+  --frame-inner-inset: 72px;
+
+  --radius: 0;
+}
+

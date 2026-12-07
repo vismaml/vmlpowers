@@ -11,7 +11,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT" || exit 1
 
 P=plugins/vmlpowers-frontend
-SKILLS="writing-frontend-code designing-frontend-ui writing-e2e-tests evaluating-frontend-readiness"
+SKILLS="writing-frontend-code designing-frontend-ui writing-e2e-tests evaluating-frontend-readiness designing-auda-ui"
 OLD_NAMES='frontend-coding-conventions|frontend-design-workflow|frontend-e2e-testing|frontend-evaluation'
 FORBIDDEN='customer-portal|annotation-tool|AnnotationMetrics|AuthContext\.tsx|middleware\.ts:|session\.ts|request-user\.ts|\(secure\)/layout|\.env\.e2e:[0-9]|#461|#173|#1083|this codebase|existing codebase|codebase is already|vml/js/|homepage'
 
@@ -48,8 +48,33 @@ $out"
   fi
 }
 
+# designing-auda-ui ships tokens.css and a contrast checker with a self-test.
+check_auda_tools() {
+  local dir="$1"
+  [[ -f "$dir/tokens.css" ]] || fail "$dir/tokens.css missing"
+  [[ -f "$dir/contrast-check.mjs" ]] || fail "$dir/contrast-check.mjs missing"
+  [[ -f "$dir/tokens.css" && -f "$dir/contrast-check.mjs" ]] || return 0
+  if ! command -v node >/dev/null 2>&1; then
+    fail "node not found; cannot run contrast-check.mjs --all"
+  else
+    local out rc
+    out=$(node "$dir/contrast-check.mjs" --all 2>&1) || fail "$dir/contrast-check.mjs --all self-test failed:
+$(printf '%s\n' "$out" | grep -E '^FAIL' || printf '%s\n' "$out")"
+    # CLI contract: the entry guard must not fail open (exit codes 1, 1, 2).
+    local args want
+    for args in "ink blue-3|1" "blue-7 blue-3 --size body-24|1" "nope surface|2"; do
+      want="${args##*|}"
+      rc=0
+      # shellcheck disable=SC2086
+      node "$dir/contrast-check.mjs" ${args%|*} >/dev/null 2>&1 || rc=$?
+      [[ "$rc" == "$want" ]] || fail "$dir/contrast-check.mjs ${args%|*} exited $rc, expected $want"
+    done
+  fi
+}
+
 check_skill() {
   local s="$1" dir="$P/skills/$1" md="$P/skills/$1/SKILL.md"
+  [[ "$s" == "designing-auda-ui" ]] && check_auda_tools "$dir"
   if [[ ! -f "$md" ]]; then
     fail "$md missing"
     return
