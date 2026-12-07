@@ -127,6 +127,10 @@ EOF
 
 Plans should show the commit command directly. Never instruct the engineer (or yourself) to "write the message to a file first" — that step does not exist.
 
+## UI Tasks and the Design Gate
+
+If the `vmlpowers-frontend` plugin is installed and the spec records a design-gate outcome (from `vmlpowers-frontend:designing-frontend-ui`), every UI task cites it: the design-manual / reference-shot / Claude Design artifact paths, or the Route B direction, so implementers can follow it.
+
 ## No Placeholders
 
 Every step must contain the actual content an engineer needs. These are **plan failures** — never write them:

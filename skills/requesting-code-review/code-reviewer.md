@@ -35,6 +35,7 @@ git diff {BASE_SHA}..{HEAD_SHA}
 - Type safety (if applicable)?
 - DRY principle followed?
 - Edge cases handled?
+- If the `vmlpowers-frontend` plugin is installed and the diff touches `.ts/.tsx/.jsx` frontend code, review against `vmlpowers-frontend:writing-frontend-code`; for `e2e/**` or `playwright.config.ts`, also `vmlpowers-frontend:writing-e2e-tests`.
 
 **Architecture:**
 - Sound design decisions?

@@ -21,6 +21,7 @@ When reviewing completed work, you will:
    - Evaluate code organization, naming conventions, and maintainability
    - Assess test coverage and quality of test implementations
    - Look for potential security vulnerabilities or performance issues
+   - If the `vmlpowers-frontend` plugin is installed and the diff touches `.ts/.tsx/.jsx` frontend code, review against `vmlpowers-frontend:writing-frontend-code`; for `e2e/**` or `playwright.config.ts`, also `vmlpowers-frontend:writing-e2e-tests`.
 
 3. **Architecture and Design Review**:
    - Ensure the implementation follows SOLID principles and established architectural patterns
