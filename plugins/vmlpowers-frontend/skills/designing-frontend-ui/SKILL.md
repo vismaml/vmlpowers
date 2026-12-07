@@ -129,7 +129,7 @@ to code    (A) Full Claude Design Workflow — design manual
 
 ### The Three Steps (Route A only — Run in Order)
 
-1. **Design manual?** — Ask if one exists. If yes, get the path or pasted content. Also check whether `reference-shots/` exists alongside it.
+1. **Design manual?** — Ask if one exists. If yes, get the path or pasted content. Also check whether `reference-shots/` exists alongside it. For auda (auda.dev), the design manual is `vmlpowers-frontend:designing-auda-ui`. Use it and skip manual generation and reference-shot capture until the site exists.
 2. **Generate one?** — If no manual: ask whether to generate, whole app vs specific view/URL, detect the component library, suggest a design system (e.g. `@mui/material` → Material Design 3), confirm with user, then write design-manual.md (a new file, not part of this skill) documenting *deltas only* + a self-contained `design-manual.html`. Lay out a `reference-shots/` folder (`views/`, `components/`) and a `capture.ts` Playwright script alongside the manual.
 2c. **Capture reference shots** — run `capture.ts` against the dev server to populate `reference-shots/views/` (canonical screens) and `reference-shots/components/` (component-state close-ups). Embed thumbnails in `design-manual.html`. The script is the source of truth — shots are derived artifacts.
 3. **Adapt the prompt?** — Offer to wrap the user's original ask into a Claude Design prompt that declares the system, embeds only the manual's delta, and **attaches the relevant reference shots**. For *modifications of existing UI*, additionally offer to attach a current-state baseline screenshot (from `reference-shots/views/<view>.png` if it exists, otherwise prompt the user for a fresh capture).

@@ -17,7 +17,7 @@
     {
       "name": "vmlpowers-frontend",
       "description": "Frontend skills for vmlpowers: VML coding conventions, UI design gate, Playwright e2e tests, readiness evaluation",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./plugins/vmlpowers-frontend",
       "author": {
         "name": "VML"
