@@ -125,7 +125,7 @@ to code    (A) Full Claude Design Workflow — design manual
 
 ### Route Selection (Always Run First)
 
-0. **Pick the route** — Ask the user: Route A (full Claude Design Workflow) or Route B (`frontend-design` skill only). Recommend Route B for small, isolated UI changes when the design language is settled; Route A otherwise. Do not pick silently. If the user picks Route B, invoke `frontend-design:frontend-design` and skip the steps below. If `frontend-design:frontend-design` is not installed, say so and design the change in-repo following `vmlpowers-frontend:writing-frontend-code`.
+0. **Pick the route** — Ask the user: Route A (full Claude Design Workflow) or Route B (`frontend-design` skill only). Recommend Route B for small, isolated UI changes when the design language is settled; Route A otherwise. Do not pick silently. If the user picks Route B, invoke `frontend-design:frontend-design` and skip the steps below. If `frontend-design:frontend-design` is not installed, say so and design the change in-repo following `vmlpowers-frontend:writing-frontend-code`. For auda (auda.dev), don't offer Route B: the aesthetic is fixed by `vmlpowers-frontend:designing-auda-ui`, so go to Route A, where step 1's design manual is that skill.
 
 ### The Three Steps (Route A only — Run in Order)
 

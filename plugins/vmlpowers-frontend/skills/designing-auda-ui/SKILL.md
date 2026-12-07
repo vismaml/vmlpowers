@@ -17,7 +17,7 @@ auda (auda.dev) is monochrome: black ink on white paper, colour only as one soli
 6. Always run `node contrast-check.mjs <fg> <bg> [--size <token>] [--ui|--focus]` for any pairing not already in `colour-and-contrast.md`, and pass the type token, not a px size.
 7. Only `--space-*` tokens for margin, padding and gap; no raw px or rem (15px becomes `space-16`). Components set no outer margin.
 8. Images are greyscale, or greyscale plus one single-hue overlay. Text over an image gets a scrim or panel and a checked ratio.
-9. Geist Regular 400 only, tracking 0, `--text-*` tokens only. Hierarchy from size, space and rules, never weight. Sentence case.
+9. Geist and Geist Mono at 400 only, never bolder. Platypi Light italic only for eyebrows, figure labels and bylines. Fraunces italic only for diagram node labels (`typography.md`). Tracking 0, `--text-*` tokens only. Hierarchy from size, whitespace and rules, never weight. Sentence case.
 10. Radius 0. Circles only for point-like diagram nodes and swatches.
 11. Never `border-style: dotted`. Dots are radial-gradient circles at the manual's pitch (`corporate-id.md`).
 12. The logotype is the official SVG only. None exists yet, so leave the labelled placeholder slot. Never set "auda" in type or draw a stand-in.
