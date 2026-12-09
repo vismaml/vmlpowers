@@ -2,22 +2,24 @@
 
 Everything here is unconfirmed. Use the value given, but never present it as brand. When the designer settles an item, update the value in `tokens.css` or the topic file, and delete the row here.
 
-## The manual's own open points (page 18)
+## The manual's own open points (v2, page 19)
 
 | Item | Manual status | What the skill does now |
 |---|---|---|
 | Fraunces Italic weight | Unconfirmed, about 420 | Uses 400 (`typography.md`) |
-| Chart colours | Four values outside the ramps | `chart-ochre #BA7A00`, `chart-near-black #0C0C0C`, `chart-teal-fill #7DD1DC`, `chart-teal-line #1A748B`. No ramp step, so the checker cannot apply the half rule. Chart marks only, never text (`colour-and-contrast.md`) |
+| Chart colours | Four values outside the ramps | `chart-ochre #BA7A00`, `chart-near-black #0C0C0C`, `chart-teal-fill #7DD1DC`, `chart-teal-line #1A748B`. No ramp step, so the checker cannot apply the half rule. Chart marks only, never text. The palette sheet of 8 December 2026 does not contain them, and the manual says to pull them into the ramps before building more charts: new charts use ramp steps (`colour-and-contrast.md`) |
 | Texture tile colours | Matched by eye; slides 35 and 37 are raster | Tiles stay raster images, not CSS (`images.md`) |
-| Reversed logotype | Not in the deck | No reversed mark. The logotype never sits on `blue-3` or darker (`corporate-id.md`) |
+| Palette sheet | The red-1 swatch carries a dashed grey outline that no other swatch has; meaning not documented | Ignored. red-1 is used as a plain ramp step |
+| Dark version | White wordmark and icon exist; no dark token set; approved dark grounds inferred from contrast | Light stays the default, no dark theme. White files only on the manual's listed dark grounds (`corporate-id.md`) |
 | Banner contrast | blue-7 on blue-3 is 4.2:1 | Corrected: large text (24px or more) only, else grey-8 (see Rulings below) |
 | Diagram rules | Section 08 is a working decision, not from the deck | Encoded as a working decision (`diagrams.md`) |
 
 ## Missing assets
 
+The official logotype and icon SVGs arrived on 8 December 2026 and are in `assets/`.
+
 | Asset | Status | What the skill does now |
 |---|---|---|
-| Official logotype SVG | Does not exist yet | Labelled placeholder slot at 34px (header) and 26px (footer). Never a stand-in mark (`corporate-id.md`) |
 | Original dot-broken rule CSS | Does not exist yet (the manual's page 9 has only the HTML) | CSS written from the geometry table, marked *derived* (`corporate-id.md`) |
 
 ## Rulings and corrections to the manual
@@ -28,6 +30,7 @@ Everything here is unconfirmed. Use the value given, but never present it as bra
 | Fluid large text | Large text is 24px or more | A fluid type token is large text only if its 375px minimum is 24px or more: `display-96`, `display-88`, `heading-72`, `heading-60`, `heading-48`, `heading-40`. `body-24` and `accent-32` are small text | They render at 18px and 20px on phones (`typography.md`) |
 | blue-7 on blue-3 | "keep that text 18px or larger, or use grey-8" | 24px or more, or grey-8 | 4.17:1 is below 4.5:1, so it is large text only (`colour-and-contrast.md`) |
 | ink on blue-3 | Contrast table: 3.2:1 "large text only"; prose: "never put ink text on blue-3" | Never | Same half, and the prose rule (`colour-and-contrast.md`) |
+| Nav link colour | p. 7: nav links in `#1A1A1A` | `--ink` (`#1D1D1B`) | Off-ramp and visually identical; p. 4 and p. 15 name ink for nav |
 
 ## Derived values
 
@@ -54,8 +57,8 @@ Not read from the manual. Each is marked *derived* in place.
 | Rule CSS: the `cqi` scaling factors and `aria-hidden` on the rule | `corporate-id.md` |
 | Frame break positions (12 dots, 25% down the right edge, 55% down the left edge), painted with `--ground`; frame dropped below 768px | `corporate-id.md` |
 | Nav dotted underline padding (`space-8`) | `corporate-id.md` |
-| Logotype placeholder ratio (about 3.15:1, from the p. 11 render) and "very light ground = steps 7–9" | `corporate-id.md` |
-| Diagram node names in pure black (`grey-0`, pp. 7 and 14) and all other diagram text in `ink`, against p. 13 "text stays ink" | `diagrams.md` |
+| Logo grounds: "pastel step" read as steps 6–9 of any ramp; no logo on hue steps 3–5, `grey-0`, `grey-4`, `grey-5`, `yellow-1`, `yellow-2` or photos (the manual lists neither); `<img>` not inline SVG (the files share ids and classes) | `corporate-id.md` |
+| Diagram node names in pure black (`grey-0`, pp. 7 and 15) and all other diagram text in `ink`, against p. 14 "text stays ink" | `diagrams.md` |
 | Diagram stacked-list fallback below 768px, connector dash lengths, node CSS | `diagrams.md` |
 | All state treatments: underline offset and hover thickness, nav hover, current page mark, hover and active steps, selected bar, disabled dashed grey-5 border, error bar, sticky header offset | `states.md` |
 

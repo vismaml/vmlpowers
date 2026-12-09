@@ -1,14 +1,14 @@
 # Corporate ID
 
-Rules first. Token names are in `tokens.css`. Sources are manual pages 8–12 and 16–17. Values marked *derived* are not in the manual; `open-points.md` lists them.
+Rules first. Token names are in `tokens.css`. Sources are manual v2 (9 December 2026) pages 8–13 and 17–18. Values marked *derived* are not in the manual; `open-points.md` lists them.
 
 ## Hard rules
 
 1. Draw rules, dotted borders and the frame in CSS, never as images.
-2. Every rule, dot, frame line and the logotype is `--ink`.
+2. Every rule, dot and frame line is `--ink`. The logotype is the black file on light grounds (`--ink`), the white file on the listed dark grounds.
 3. Dots are round and sit on the line's centreline. The first and last dot of a run are centred exactly on the line ends.
 4. Never `border-style: dotted`. The browser draws square dashes at the wrong pitch. Use radial-gradient dots.
-5. The logotype is the official SVG only. Never set "auda" in a typeface, never redraw, stretch or recolour the mark.
+5. The logotype and icon are the official SVGs in `assets/` only. Pick the black or white file by the ground. Never set "auda" or the A in a typeface, never redraw, stretch or recolour a mark.
 6. Corners are square (`--radius: 0`). Circles (`border-radius: 50%`) only for point-like diagram nodes, bank-logo nodes and colour swatches. Diagram container nodes use 8px, see `diagrams.md`.
 
 ## The dot-broken rule
@@ -60,7 +60,7 @@ The rule is decoration. Add `aria-hidden="true"` to the `.rule` element (*derive
 The manual has only the markup. This CSS is written from the geometry table above. The user confirmed no original CSS exists yet. Replace this block if the designer's CSS turns up.
 
 ```css
-/* derived: written from the manual's rule geometry (pp. 8, 16-17). Replace with the designer's CSS if it turns up. */
+/* derived: written from the manual's rule geometry (pp. 8, 17-18). Replace with the designer's CSS if it turns up. */
 .rule {
   container-type: inline-size;       /* cqi below = % of the rule's own width */
   display: flex;
@@ -184,7 +184,7 @@ Underline dots start half a pitch in from the left edge, as in the manual. Only 
 - Below 768px wide, leave the frame out (*derived*). The fixed insets leave too little room.
 
 ```css
-/* derived: written from the manual's frame geometry (pp. 10, 12, 17). */
+/* derived: written from the manual's frame geometry (pp. 10, 13, 18). */
 .frame {
   position: relative;
   --ground: var(--surface);    /* set to the section ground; the break paints it */
@@ -234,56 +234,66 @@ Underline dots start half a pitch in from the left edge, as in the manual. Only 
 </section>
 ```
 
-## The logotype
+## The logotype and icon
 
-The U and D share one stem and the A has a stencil break. The mark is one compound SVG path in `--ink` (#1D1D1B). As an image it cannot change colour, and there is no reversed version.
+Source: manual pp. 11–12. The official files are the Illustrator exports of 8 December 2026, copied unchanged into this skill's `assets/` folder:
 
-| Use | Size | Place |
-|---|---|---|
-| Header | 34px high | top left of the nav row |
-| Footer | 26px high | centred at the bottom of article pages |
-| Ground | white or very light | never `blue-3` or darker |
+| File | Mark | viewBox | Colour |
+|---|---|---|---|
+| `assets/auda-wordmark-black.svg` | Wordmark | 294.47 × 94.2 | `#1D1D1B` (`--ink`) |
+| `assets/auda-wordmark-white.svg` | Wordmark | 294.47 × 94.2 | `#FFFFFF` |
+| `assets/auda-icon-black.svg` | Icon (the A alone) | 83.82 × 92.29 | `#1D1D1B` (`--ink`) |
+| `assets/auda-icon-white.svg` | Icon (the A alone) | 83.82 × 92.29 | `#FFFFFF` |
 
-"Very light" means steps 7–9 of any ramp (*derived*). Never put the logotype on a dark ground. There is no reversed version.
+The wordmark has the U and D sharing one stem and a stencil break in the A. The icon is that A alone. Copy the files into the project (for example `public/brand/`) and never edit their paths.
 
-Do not:
-- set the name in a typeface;
-- stretch the mark;
-- put it on `blue-3` or darker;
-- redraw or trace the mark, in SVG or CSS.
+### Which file on which ground
 
-### Until the official SVG exists
+Each file is one colour and cannot change colour as an image. Pick the file by the ground it sits on:
 
-No official SVG exists yet (`open-points.md`). Leave a labelled placeholder slot at the right height. Never draw a stand-in mark.
+| Ground | File |
+|---|---|
+| White and pastel steps: 6–9 of any ramp (`surface`, `surface-subtle`, `green-7`, `blue-8` …) | black |
+| Solid dark grounds: `grey-1`, `grey-2`, `grey-3`, `blue-1`, `blue-2`, `green-1`, `green-2`, `red-1`, `red-2` | white |
+| Anything else: steps 3–5 of a hue (including `blue-3` banners), `grey-0`, `grey-4`, `grey-5`, `yellow-1`, `yellow-2`, photos | no logo. Move it to a listed ground (*derived*: the manual lists only the two groups above) |
+
+Black is never on `blue-3` or darker, white never on `blue-3` or lighter. The manual lists the dark grounds without `yellow-1`/`yellow-2` and calls the list inferred from contrast (`open-points.md`), so keep to it. Dark grounds are an option for one section, not the default (no dark token set exists).
+
+### Sizes and uses
+
+| Use | Mark | Size | Place |
+|---|---|---|---|
+| Header | wordmark | 34px high | top left of the nav row |
+| Footer | wordmark | 26px high | centred at the bottom of article pages |
+| Favicon, app tile | icon | as the platform needs | |
+| Diagram orchestrating element | white icon on an `--ink` square | see `diagrams.md` | |
 
 ```html
 <a href="/" class="logo-link">
-  <span class="logo-slot" role="img" aria-label="auda">logo</span>
+  <img class="logo" src="/brand/auda-wordmark-black.svg" alt="auda" width="294" height="94">
 </a>
-<!-- footer: <span class="logo-slot logo-slot--footer" role="img" aria-label="auda">logo</span> -->
+<!-- footer: class="logo logo--footer" -->
+<link rel="icon" href="/brand/auda-icon-black.svg" type="image/svg+xml">
 ```
 
 ```css
-/* derived: placeholder only. Width is the mark's ratio (about 3.15:1) measured from the manual's p. 11 render. */
-.logo-slot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  block-size: 34px;
-  inline-size: 107px;
-  border: 1px solid var(--grey-5);
-  font: var(--text-mono-18-size) / 1 var(--font-mono);
-  color: var(--text-muted);
-}
-.logo-slot--footer { block-size: 26px; inline-size: 82px; }
+.logo         { display: block; block-size: 34px; inline-size: auto; }   /* about 106px wide */
+.logo--footer { block-size: 26px; }                                       /* about 81px wide */
 ```
 
-When the SVG arrives, replace the span with `<img src="…/auda.svg" alt="auda" height="34">` (26 in the footer), with no width set, so the mark keeps its ratio.
+The `width` and `height` attributes only reserve the aspect ratio (3.13:1); CSS sets the height and `inline-size: auto` keeps the ratio. Use `<img>`, not inline `<svg>`: all four files share `id="Lager_2"` and class `cls-1`, so two inlined copies clash and the white fill can override the black one. Print uses the CMYK `.ai` files from the brand package, never the RGB values.
+
+Do not:
+- set the name or the A in a typeface (no `AUDA` in Geist, no serif "A" as an icon);
+- stretch either mark or set both `inline-size` and `block-size` to fixed values;
+- recolour a mark, make a one-colour version in a hue, or swap the file's fill with CSS;
+- redraw or trace a mark in SVG or CSS;
+- put the black file on `blue-3` or darker, or the white file on `blue-3` or lighter.
 
 ## Shape
 
 | Shape | Value | Use |
 |---|---|---|
 | Square | `--radius: 0` | banners, cards, tiles, frames, buttons, inputs. No rounded corners anywhere |
-| Circle | `border-radius: 50%` | point-like diagram nodes, bank-logo nodes, colour swatches only |
+| Circle | `border-radius: 50%` | point-like diagram nodes, bank-logo nodes, colour swatches only. White swatches get a 1px `--grey-6` outline (palette sheet) |
 | Diagram container node | 8px | only inside diagrams (section 08 working decision), see `diagrams.md` |

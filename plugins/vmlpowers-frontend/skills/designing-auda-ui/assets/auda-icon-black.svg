@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Lager_2" data-name="Lager 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83.82 92.29">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #1d1d1b;
+      }
+    </style>
+  </defs>
+  <g id="art">
+    <g>
+      <polygon class="cls-1" points="50.54 0 34.45 0 34.45 0 56.43 64.79 27.48 64.79 25.55 70.45 58.47 70.45 66.14 92.29 83.82 92.29 50.54 0"/>
+      <path class="cls-1" d="M0,92.29L29.29,11.06l3.56,10.49L9.88,92.29H0"/>
+    </g>
+  </g>
+</svg>

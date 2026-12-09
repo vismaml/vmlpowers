@@ -7,7 +7,7 @@ Rules first. Token names are in `tokens.css`. The checker is `contrast-check.mjs
 1. Page is `surface` (grey-9), cards are `surface-subtle` (grey-8), headlines, nav, rules and strokes are `ink` (grey-1), running text is `text-body` (grey-2), meta text is `text-muted` (grey-4).
 2. Colour enters only as one solid field or one small chart mark at a time. One hue per element. Never two hues touching. Never one hue for more than one role in a view.
 3. A view is one page section (a full-width band, the web version of one deck slide). Each section of a scrolling page may carry its own single colour field.
-4. No dark theme. No beige or cream grounds. No visible colour gradients, especially purple "AI gradients"; CSS gradient functions only as the dot and solid-fill technique in `corporate-id.md`. Headings in sentence case.
+4. Light is the default. No dark theme: the manual defines no dark token set yet. A dark solid ground is allowed as one section's colour field, with the white logo file (`corporate-id.md`). No beige or cream grounds. No visible colour gradients, especially purple "AI gradients"; CSS gradient functions only as the dot and solid-fill technique in `corporate-id.md`. Headings in sentence case.
 5. Exception: inside diagrams, several ramp fills by role are allowed. See `diagrams.md`.
 6. Run `contrast-check.mjs` before using any pairing not in the table below.
 
@@ -15,10 +15,10 @@ Rules first. Token names are in `tokens.css`. The checker is `contrast-check.mjs
 
 Steps 0-9. Step 0 is black, 9 is white. Halves: steps 0-4 dark, 5-9 light. Hex values are in `tokens.css`, token pattern `<ramp>-<step>`.
 
-| Ramp | Steps | Use (manual pp. 14-16) |
+| Ramp | Steps | Use (manual pp. 4-5, 15-17) |
 |---|---|---|
 | grey-0 | 0 | Pure black. Diagram labels and the dark end of every tint ramp |
-| grey-1 = `ink` | 1 | Brand ink: headlines, nav links, rules, dots, strokes, logotype |
+| grey-1 = `ink` | 1 | Brand ink: headlines, nav links, rules, dots, strokes, the black logotype file |
 | grey-2 = `text-body` | 2 | Running text on white (12.1:1) |
 | grey-3 | 3 | Chart annotations, secondary labels on white (8.2:1) |
 | grey-4 = `text-muted` | 4 | Meta text, abstracts, axis labels (5.6:1 white, 5.0:1 grey-8). Lightest grey that is allowed as text |
@@ -33,7 +33,7 @@ Steps 0-9. Step 0 is black, 9 is white. Halves: steps 0-4 dark, 5-9 light. Hex v
 | red-1 to red-8 | 1-8 | Hue ramp. red-1 is a dark brick tile ground |
 | hue steps 2-6 | 2-6 | Manual lists only "ink on it / white on it" ratios. Use the checker, not memory |
 
-Off-ramp `chart-*` tokens (`chart-ochre`, `chart-near-black`, `chart-teal-fill`, `chart-teal-line`) have no ramp step. They are open points (see `open-points.md`). Use them for chart marks only, never for text. The checker has no half rule for them: text, large text and `--focus` always FAIL, and `--ui` is WCAG-only.
+Off-ramp `chart-*` tokens (`chart-ochre`, `chart-near-black`, `chart-teal-fill`, `chart-teal-line`) have no ramp step. They are open points (see `open-points.md`) and are not on the official palette sheet. Use them only to match existing deck charts, never for text; new charts use ramp steps. The checker has no half rule for them: text, large text and `--focus` always FAIL, and `--ui` is WCAG-only.
 
 ## Three tiers
 

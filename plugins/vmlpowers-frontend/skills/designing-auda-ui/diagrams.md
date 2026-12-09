@@ -1,6 +1,6 @@
 # Diagrams
 
-Rules for architecture diagrams with layers. Source: manual page 13, section 08. Token names are in `tokens.css`.
+Rules for architecture diagrams with layers. Source: manual v2 page 14, section 08. Token names are in `tokens.css`.
 
 **Working decision.** The manual says section 08 was added after the first page built from it (the System Overview) and is "a working decision rather than something read from the deck". `open-points.md` lists it. Values marked *derived* are not in the manual.
 
@@ -24,12 +24,12 @@ Everything else still applies: text contrast, the type tokens, no visible colour
 4. Connectors are dashed `--ink` lines at the outline weight (about 1.75px).
 5. Dotted guides in `--grey-6` show which columns a node covers. They are decoration, exempt from the 3:1 line rule. Draw them with radial-gradient dots, as in `corporate-id.md`.
 6. Node names and lane labels: Fraunces Italic (`--font-diagram`, `diagram-36`). Technical captions: Geist Mono (`--font-mono`, `mono-18`).
-7. Node name labels are pure black, `--grey-0` (manual pp. 7 and 14). All other diagram text is `--ink`.
-8. The dark square with a white serif "A" marks the orchestrating element: an `--ink` square with a white Fraunces "A".
+7. Node name labels are pure black, `--grey-0` (manual pp. 7 and 15). All other diagram text is `--ink`.
+8. The dark square with the white auda icon marks the orchestrating element: an `--ink` square holding `assets/auda-icon-white.svg` as an `<img>` (`corporate-id.md`). Never set an "A" in Fraunces or any other face instead.
 9. Wrap the diagram in the double-line frame with the article rule on top (`corporate-id.md`).
 10. On narrow screens, replace the drawing with a stacked list in the same style: the same fills, outlines and labels, one node per item. Switch below 768px (*derived*).
 
-Page 12 gives 4.5–5px for connectors between the circle nodes on the slides. Use that weight for circle-and-dashed-line diagrams, and the 1.75px outline weight for layered architecture diagrams.
+Page 13 gives 4.5–5px for connectors between the circle nodes on the slides. Use that weight for circle-and-dashed-line diagrams, and the 1.75px outline weight for layered architecture diagrams.
 
 ## Fills by role
 
@@ -48,7 +48,7 @@ All fills are in the light half, so dark text passes on every one:
 |---|---|
 | `node contrast-check.mjs grey-0 blue-6 --size diagram-36` | 12.37:1, all PASS (exit 0). The lowest of the fills |
 | `node contrast-check.mjs ink blue-6 --size diagram-36` | 9.94:1, all PASS (exit 0) |
-| `node contrast-check.mjs surface ink --size diagram-36` | 16.88:1, PASS (exit 0). The white "A" on the orchestrating square |
+| `node contrast-check.mjs surface ink --focus` | 16.88:1, PASS (exit 0). The white icon on the orchestrating square (an icon: opposite halves and 3:1) |
 
 Never add a fill from step 5 or darker without running the checker.
 
@@ -71,6 +71,14 @@ Never add a fill from step 5 or darker without running the checker.
   line-height: var(--text-diagram-36-lh);
   color: var(--grey-0);
 }
+.node__orchestrator {                     /* ink square holding <img src="auda-icon-white.svg" alt=""> */
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  background: var(--ink);
+}
+.node__orchestrator img { block-size: 32px; inline-size: auto; }
 .node__caption {
   font-family: var(--font-mono);
   font-size: var(--text-mono-18-size);

@@ -19,7 +19,7 @@ const base = [
   { fg: 'ink', bg: 'blue-3', manual: 3.2, expect: 'fail' },
 ];
 
-// Manual pages 14-16, per step: [ink on it, white on it, ink expect, white expect].
+// Manual pages 15-17, per step: [ink on it, white on it, ink expect, white expect].
 const stepRows = {
   2: [2.0, 8.5, 'fail', 'small'],
   3: [3.2, 5.2, 'fail', 'small'],
