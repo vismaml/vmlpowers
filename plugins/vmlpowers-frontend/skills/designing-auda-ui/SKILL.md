@@ -1,11 +1,11 @@
 ---
 name: designing-auda-ui
-description: Use when designing, building, styling or reviewing anything for auda or auda.dev (Agentic Verified Accounting) - pages, sections, components, cards, buttons, CSS, design tokens, colours, spacing, typography, images, photos, diagrams, rules, logotype. Only when the request itself is about auda or auda.dev; a folder or file name alone is not enough. Holds the auda brand rules (monochrome ink on white, layer contrast, spacing tokens, greyscale images, corporate ID) and a contrast checker. Not for other VML apps.
+description: Use when designing, building, styling or reviewing anything for auda or auda.dev (Agentic Verified Accounting) - pages, sections, components, cards, buttons, CSS, design tokens, colours, spacing, typography, images, photos, diagrams, rules, logotype, logo, icon, favicon. Only when the request itself is about auda or auda.dev; a folder or file name alone is not enough. Holds the auda brand rules (monochrome ink on white, layer contrast, spacing tokens, greyscale images, corporate ID) and a contrast checker. Not for other VML apps.
 ---
 
 # Designing auda UI
 
-auda (auda.dev) is monochrome: black ink on white paper, colour only as one solid field at a time, square corners, Geist Regular, strict spacing steps and greyscale images. This skill is the auda design manual in text form, with every value in `tokens.css` and a contrast checker, `contrast-check.mjs` (in this skill's base directory, run as `node <skill-dir>/contrast-check.mjs`), that proves each pairing instead of eyeballing it. The hard rules below are the summary. The topic files hold the detail and the reasons. Values the manual does not give are marked *derived* and listed in `open-points.md`.
+auda (auda.dev) is monochrome: black ink on white paper, colour only as one solid field at a time, square corners, Geist Regular, strict spacing steps and greyscale images. This skill is the auda design manual (v2, 9 December 2026) in text form, with the official logo files in `assets/`, every value in `tokens.css` and a contrast checker, `contrast-check.mjs` (in this skill's base directory, run as `node <skill-dir>/contrast-check.mjs`), that proves each pairing instead of eyeballing it. The hard rules below are the summary. The topic files hold the detail and the reasons. Values the manual does not give are marked *derived* and listed in `open-points.md`.
 
 ## Hard rules
 
@@ -20,8 +20,8 @@ auda (auda.dev) is monochrome: black ink on white paper, colour only as one soli
 9. Geist and Geist Mono at 400 only, never bolder. Platypi Light italic only for eyebrows, figure labels and bylines. Fraunces italic only for diagram node labels (`typography.md`). Tracking 0, `--text-*` tokens only. Hierarchy from size, whitespace and rules, never weight. Sentence case.
 10. Radius 0. Circles only for point-like diagram nodes, bank-logo nodes and swatches.
 11. Never `border-style: dotted`. Dots are radial-gradient circles at the manual's pitch (`corporate-id.md`).
-12. The logotype is the official SVG only. None exists yet, so leave the labelled placeholder slot. Never set "auda" in type or draw a stand-in.
-13. No visible colour gradients; CSS gradient functions only as the dot and solid-fill technique in `corporate-id.md`. No dark theme, no beige or cream grounds.
+12. Logotype and icon are the official SVGs in `assets/` only, as `<img>`: wordmark 34px high in the header, 26px in the footer; the icon (the A alone) for favicon, app tile and the diagram orchestrating element. Black file on white and steps 6–9; white file only on `grey-1`–`grey-3`, `blue-1`, `blue-2`, `green-1`, `green-2`, `red-1`, `red-2`. Never set "auda" or the A in a typeface, redraw, stretch or recolour a mark.
+13. No visible colour gradients; CSS gradient functions only as the dot and solid-fill technique in `corporate-id.md`. Light is the default and there is no dark theme (no dark token set yet); a dark solid section ground is fine. No beige or cream grounds.
 14. Derived values are flagged as *derived* where you use them, never presented as brand.
 
 Token names (from `tokens.css`, use them even if you cannot open it): colours `--<ramp>-<0-9>` for grey, blue, green, yellow, red, plus `--ink`, `--text-body`, `--text-muted`, `--surface`, `--surface-subtle`. Space `--space-4`, `-8`, `-12`, `-16`, `-20`, `-24`, `-32`, `-40`, `-52`, `-72`. Type pairs `--text-<name>-size` and `--text-<name>-lh` for `display-96`, `display-88`, `heading-72`, `heading-60`, `heading-48`, `heading-40`, `body-32`, `body-24`, `body-20`, `body-18`, `mono-18`, `accent-32`, `accent-25`, `accent-21`, `diagram-36`. Faces `--font-sans`, `--font-mono`, `--font-accent`, `--font-diagram`. Card padding is `--space-32`, group to group `--space-32`, heading to text `--space-24` (*derived*).
@@ -33,7 +33,7 @@ Token names (from `tokens.css`, use them even if you cannot open it): colours `-
 - `typography.md`: faces, the type token table, fluid scaling, which tokens count as large text.
 - `spacing-and-layout.md`: the spacing scale, relation mapping (card padding, heading to text, group to group), columns, frame insets.
 - `images.md`: greyscale processing, overlay defaults, tone clamping, text over images, texture tiles.
-- `corporate-id.md`: the dot-broken rule, dotted borders, the frame, the logotype and its placeholder, shape.
+- `corporate-id.md`: the dot-broken rule, dotted borders, the frame, the logo and icon files, which file on which ground, sizes, shape.
 - `diagrams.md`: the diagram exception zone, node shapes, fills by role, labels.
 - `states.md`: links, focus ring, hover, active, selected, disabled, error and success without colour.
 - `open-points.md`: the manual's open points, missing assets, rulings, and every derived value. Read it before calling any value final.
@@ -62,5 +62,9 @@ Seen in baseline runs or predicted, without this skill. Each one means stop and 
 | `opacity: 0.5` for disabled | Dashed border plus a readable `text-muted` label (`states.md`) |
 | "The design gate route question comes first, so I'll write nothing auda-specific" | The gate's manual step is answered by this skill. Apply these rules in whatever you write |
 | Inventing `--text-body-16`, `--text-heading-32`, `--text-display-1` | Not tokens. Use the names in the token list above |
+| A placeholder box or `<span>AUDA</span>` in Geist where the logo goes | The official files are in `assets/`. Copy them and use `<img>` |
+| A white Fraunces "A" on the diagram orchestrator square | Use `assets/auda-icon-white.svg`. Never set the A in a face |
+| Black wordmark on a `blue-3` banner or a `blue-1` tile | Black only on white and steps 6–9. On `blue-1` use the white file; on `blue-3` no logo |
+| Inlining both SVGs, or `fill: currentColor` on the mark | The files share ids and classes, and recolouring is banned. Pick the black or white file as `<img>` |
 | "The folder is called auda, so this portal task is auda" | Fire only when the request is about auda. Other apps never get auda rules |
 | "It passes 3:1 at 24px" for `body-24` | `body-24` renders 18px on phones: small text. Pass `--size body-24` |

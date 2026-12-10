@@ -54,8 +54,8 @@ Column widths are max-widths, centred, never fixed widths (*derived* as a web tr
 
 | Column | Max-width | Use |
 |---|---|---|
-| hero | 1172px | Hero text column and its rule (manual p. 12) |
-| article | 602px | Blog article column and its rule (manual p. 12) |
+| hero | 1172px | Hero text column and its rule (manual p. 13) |
+| article | 602px | Blog article column and its rule (manual p. 13) |
 
 ## Frame
 

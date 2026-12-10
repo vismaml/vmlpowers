@@ -1,4 +1,5 @@
-/* Auda design tokens. Values read from the Auda design manual unless marked derived. */
+/* Auda design tokens. Values read from the Auda design manual v2 (9 December 2026) unless marked derived.
+   The colour ramps match the official palette sheet AudaColour_palette.svg (8 December 2026) exactly. */
 :root {
   /* Colour ramps: step 0 is black, 9 is white. Steps 0-4 are the dark half, 5-9 the light half. */
   --grey-0: #000000;
@@ -123,7 +124,7 @@
   --text-diagram-36-size: clamp(20px, 16.1165px + 1.0356vw, 36px);
   --text-diagram-36-lh: 1.444;
 
-  /* Rule geometry in px (manual pages 16-17) */
+  /* Rule geometry in px (manual pages 17-18) */
   --rule-heavy: 8px;
   --rule-thin: 4px;
   --rule-dot-thin: 5px;
